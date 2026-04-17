@@ -1,0 +1,113 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'clk50mhz'
+Slack : -5.642
+TNS   : -1851.106
+
+Type  : Slow 1200mV 85C Model Setup 'f:inst13|clk_100hz'
+Slack : -2.857
+TNS   : -54.267
+
+Type  : Slow 1200mV 85C Model Setup 'f:inst13|clk_1khz'
+Slack : -1.359
+TNS   : -34.221
+
+Type  : Slow 1200mV 85C Model Hold 'clk50mhz'
+Slack : 0.073
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'f:inst13|clk_1khz'
+Slack : 0.133
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'f:inst13|clk_100hz'
+Slack : 0.449
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk50mhz'
+Slack : -3.000
+TNS   : -749.474
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'f:inst13|clk_1khz'
+Slack : -1.487
+TNS   : -63.941
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'f:inst13|clk_100hz'
+Slack : -1.487
+TNS   : -38.662
+
+Type  : Slow 1200mV 0C Model Setup 'clk50mhz'
+Slack : -5.271
+TNS   : -1697.054
+
+Type  : Slow 1200mV 0C Model Setup 'f:inst13|clk_100hz'
+Slack : -2.596
+TNS   : -49.027
+
+Type  : Slow 1200mV 0C Model Setup 'f:inst13|clk_1khz'
+Slack : -1.218
+TNS   : -29.235
+
+Type  : Slow 1200mV 0C Model Hold 'f:inst13|clk_1khz'
+Slack : 0.111
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clk50mhz'
+Slack : 0.125
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'f:inst13|clk_100hz'
+Slack : 0.398
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk50mhz'
+Slack : -3.000
+TNS   : -749.474
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'f:inst13|clk_1khz'
+Slack : -1.487
+TNS   : -63.941
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'f:inst13|clk_100hz'
+Slack : -1.487
+TNS   : -38.662
+
+Type  : Fast 1200mV 0C Model Setup 'clk50mhz'
+Slack : -1.931
+TNS   : -536.656
+
+Type  : Fast 1200mV 0C Model Setup 'f:inst13|clk_100hz'
+Slack : -0.683
+TNS   : -8.866
+
+Type  : Fast 1200mV 0C Model Setup 'f:inst13|clk_1khz'
+Slack : -0.074
+TNS   : -0.155
+
+Type  : Fast 1200mV 0C Model Hold 'clk50mhz'
+Slack : -0.163
+TNS   : -0.302
+
+Type  : Fast 1200mV 0C Model Hold 'f:inst13|clk_1khz'
+Slack : 0.044
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'f:inst13|clk_100hz'
+Slack : 0.184
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk50mhz'
+Slack : -3.000
+TNS   : -537.096
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'f:inst13|clk_1khz'
+Slack : -1.000
+TNS   : -43.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'f:inst13|clk_100hz'
+Slack : -1.000
+TNS   : -26.000
+
+------------------------------------------------------------

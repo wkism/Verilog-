@@ -1,0 +1,27 @@
+|counter_74LS163
+clk => q[0]~reg0.CLK
+clk => q[1]~reg0.CLK
+clk => q[2]~reg0.CLK
+clk => q[3]~reg0.CLK
+clr_n => q~8.OUTPUTSELECT
+clr_n => q~9.OUTPUTSELECT
+clr_n => q~10.OUTPUTSELECT
+clr_n => q~11.OUTPUTSELECT
+ld_n => q~4.OUTPUTSELECT
+ld_n => q~5.OUTPUTSELECT
+ld_n => q~6.OUTPUTSELECT
+ld_n => q~7.OUTPUTSELECT
+enp => always0~0.IN0
+ent => rco~0.IN1
+ent => always0~0.IN1
+data[0] => q~7.DATAB
+data[1] => q~6.DATAB
+data[2] => q~5.DATAB
+data[3] => q~4.DATAB
+q[0] <= q[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= q[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[2] <= q[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+q[3] <= q[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+rco <= rco~0.DB_MAX_OUTPUT_PORT_TYPE
+
+

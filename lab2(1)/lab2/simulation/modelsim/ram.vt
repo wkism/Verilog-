@@ -1,0 +1,79 @@
+`timescale 1ns/1ps
+
+module ram_tb;
+
+    // 输入信号
+    reg [3:0] write;
+    reg [2:0] addr;
+    reg en;  // 添加en信号声明
+    
+    // 输出信号
+    wire [3:0] data;  // 根据你的RAM模块，输出应该是4位数据
+    
+    // 实例化RAM模块
+    ram i1(.write(write), .addr(addr),.en(en), .data(data));
+   
+    // 测试序列
+    initial begin
+        // 初始化信号
+        write = 4'b0000;
+        addr = 3'b000;
+        en = 1;
+        
+     
+     
+        // 测试用例1：向不同地址写入不同数据
+        #10;
+     
+        addr = 3'b000; write = 4'b0010; #10; 
+        addr = 3'b001; write = 4'b0100; #10; 
+        addr = 3'b010; write = 4'b0000; #10;
+        addr = 3'b011; write = 4'b0111; #10; 
+        addr = 3'b100; write = 4'b0001; #10;
+        addr = 3'b101; write = 4'b0000; #10;
+        addr = 3'b110; write = 4'b0000; #10;
+        addr = 3'b111; write = 4'b1001; #10;
+        
+        // 测试用例2：读取之前写入的数据
+        #10;
+     
+        en = 0;
+        addr = 3'b000; #10; 
+        addr = 3'b001; #10; 
+        addr = 3'b010; #10; 
+        addr = 3'b011; #10; 
+        addr = 3'b100; #10; 
+        addr = 3'b101; #10; 
+        addr = 3'b110; #10; 
+        addr = 3'b111; #10; 
+        
+        // 测试用例3：覆盖写入测试
+        #10;
+  
+        en = 1;
+        addr = 3'b000; write = 4'b0010; #10; 
+        addr = 3'b001; write = 4'b0100; #10; 
+        addr = 3'b010; write = 4'b0000; #10;
+        addr = 3'b011; write = 4'b0111; #10; 
+        addr = 3'b100; write = 4'b0001; #10;
+        addr = 3'b101; write = 4'b0000; #10;
+        addr = 3'b110; write = 4'b0011; #10;
+        addr = 3'b111; write = 4'b0100; #10;
+        
+        // 测试用例4：测试所有数字显示
+        #10;
+      
+        en = 0;
+        addr = 3'b000; #10; 
+        addr = 3'b001; #10; 
+        addr = 3'b010; #10; 
+        addr = 3'b011; #10; 
+        addr = 3'b100; #10; 
+        addr = 3'b101; #10; 
+        addr = 3'b110; #10; 
+        addr = 3'b111; #10; 
+     
+        $finish;
+    end
+
+endmodule

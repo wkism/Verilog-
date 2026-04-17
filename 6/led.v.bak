@@ -1,0 +1,33 @@
+module led(sys_clk, rst_n, row, col);
+    input sys_clk, rst_n;
+    output [15:0] row;
+    output [3:0] col;
+    
+    wire clk_scan;           // 扫描时钟（1kHz）
+    wire clk_1hz;            // 1Hz时钟（每秒切换一次汉字）
+    
+    // 扫描频率分频器（1kHz，用于LED扫描）
+    // 假设sys_clk是50MHz，分频到1kHz: 50M/1k/2 = 25000
+    frequency_divider #(.N(25000)) fd_scan(
+        .sys_clk(sys_clk),
+        .rst_n(rst_n),
+        .clk_out(clk_scan)
+    );
+    
+    // 汉字切换分频器（1Hz，每秒切换一次汉字）
+    // 分频到1Hz: 50M/1/2 = 25000000
+    frequency_divider #(.N(25000000)) fd_1hz(
+        .sys_clk(sys_clk),
+        .rst_n(rst_n),
+        .clk_out(clk_1hz)
+    );
+    
+    // 显示模块（显示3个汉字）
+    display u_display(
+        .clk(clk_scan),
+        .rst_n(rst_n),
+        .switch_pulse(clk_1hz),  // 每秒切换一次
+        .row(row),
+        .col(col)
+    );
+endmodule

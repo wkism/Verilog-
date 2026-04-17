@@ -1,0 +1,37 @@
+module key_scanner_1015(
+    input              sys_clk_yy,
+    input              rst_n_yy,
+    input [9:0] key_in_yy,        // 10个按键输入
+    output reg [4:0] keyvalue_yy, // 5位编码的键值输出
+    output reg flag      // 按键按下标志
+);
+
+always @(posedge sys_clk_yy or negedge rst_n_yy) begin
+    if (!rst_n_yy) begin
+        keyvalue_yy <= 5'b00000;  // 初始化键值为00000
+        flag<= 1'b0;      // 初始化按键完成标志为低
+    end 
+    else begin
+        // 根据按键的状态生成对应的键值编码
+        case(key_in_yy)
+            10'b1111111110: keyvalue_yy <= 5'b00001; // 第1个按键
+            10'b1111111101: keyvalue_yy <= 5'b00010; // 第2个按键
+            10'b1111111011: keyvalue_yy <= 5'b00011; // 第3个按键
+            10'b1111110111: keyvalue_yy <= 5'b00100; // 第4个按键
+            10'b1111101111: keyvalue_yy <= 5'b00101; // 第5个按键
+            10'b1111011111: keyvalue_yy <= 5'b00110; // 第6个按键
+            10'b1110111111: keyvalue_yy <= 5'b00111; // 第7个按键
+            10'b1101111111: keyvalue_yy <= 5'b01000; // 第8个按键
+            10'b1011111111: keyvalue_yy <= 5'b01001; // 第9个按键
+            10'b0111111111: keyvalue_yy <= 5'b01010; // 第10个按键
+            default: keyvalue_yy <= 5'b00000;         // 如果没有按键按下，维持当前值
+        endcase
+
+        if (key_in_yy != 10'b1111111111) 
+            flag<= 1'b1;
+        else
+            flag<= 1'b0;
+    end
+end
+
+endmodule

@@ -1,0 +1,15 @@
+
+State Machine - |quiz_system_top|quiz_controller:u_controller|answered_player
+Name answered_player.0011 answered_player.0010 answered_player.0001 answered_player.0000 answered_player.0100 
+answered_player.0000 0 0 0 0 0 
+answered_player.0001 0 0 1 1 0 
+answered_player.0010 0 1 0 1 0 
+answered_player.0011 1 0 0 1 0 
+answered_player.0100 0 0 0 1 1 
+
+State Machine - |quiz_system_top|quiz_controller:u_controller|state
+Name state.TIMING state.ANSWERED state.WAITING state.IDLE 
+state.IDLE 0 0 0 0 
+state.WAITING 0 0 1 1 
+state.ANSWERED 0 1 0 1 
+state.TIMING 1 0 0 1 

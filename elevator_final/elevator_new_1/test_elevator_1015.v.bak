@@ -1,0 +1,48 @@
+// test_elevator_1015.v
+module test_elevator_1015;
+    reg clk;
+    reg reset;
+    reg [9:0] keys;
+    
+    // 实例化顶层模块
+    elevator_system_top_1015 dut (
+        .system_clock_yy(clk),
+        .system_reset_yy(reset),
+        .ext_key_0_xkn(keys[0]),
+        .ext_key_1_xkn(keys[1]),
+        .ext_key_2_xkn(keys[2]),
+        .ext_key_3_xkn(keys[3]),
+        .ext_key_4_xkn(keys[4]),
+        .ext_key_5_xkn(keys[5]),
+        .ext_key_6_xkn(keys[6]),
+        .ext_key_7_xkn(keys[7]),
+        .ext_key_8_xkn(keys[8]),
+        .ext_key_9_xkn(keys[9])
+    );
+    
+    initial begin
+        clk = 0;
+        reset = 0;
+        keys = 10'b1111111111;
+        
+        // 复位系统
+        #10 reset = 1;
+        #100 reset = 0;
+        #100 reset = 1;
+        
+        // 模拟按键：1楼内呼
+        #200 keys[0] = 0;  // 键1
+        #100 keys[0] = 1;
+        
+        // 模拟按键：3楼上呼
+        #200 keys[6] = 0;  // 键7
+        #100 keys[6] = 1;
+        
+        // 运行一段时间
+        #1000000 $finish;
+    end
+    
+    // 时钟生成
+    always #10 clk = ~clk;  // 50MHz
+    
+endmodule

@@ -1,0 +1,13 @@
+module top(clk,clr_n,ld_n,enp,ent,data,q,rco);
+	 
+input clk;        // 时钟信号
+input clr_n;       // 同步清零（低电平有效）
+input ld_n;       // 同步置数（低电平有效）
+input enp;          // 计数使能P
+input ent;          // 计数使能T
+input [3:0] data;   // 并行数据输入
+input en;
+output a,b,c,d,e,f,g,sel;
+counter(clk,clr_n,ld_n,enp,ent,data,q,rco);
+seg_7(en,q,a,b,c,d,e,f,g,sel);
+endmodule

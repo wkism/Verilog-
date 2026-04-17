@@ -1,0 +1,61 @@
+module button_debounce_1015(
+    input clk_xkn,          // 系统时钟
+    input rst_n_xkn,        // 低电平复位
+    input button_in_xkn,    // 按键输入
+    output reg button_ed_xkn  // 消抖后的按键信号
+);
+parameter DEBOUNCE_TIME = 21'd1_000_000;   // 20ms消抖时间 
+parameter COUNTER_WIDTH = 21;               // 计数器位宽
+
+// 内部信号定义
+reg [1:0] button_sync_reg;                  // 两级同步寄存器
+reg button_stable;                          // 稳定后的按键状态
+reg button_stable_dly;                      // 延迟一拍的稳定状态
+reg [COUNTER_WIDTH-1:0] debounce_counter;   // 消抖计数器
+
+
+always @(posedge clk_xkn or negedge rst_n_xkn) begin
+    if (!rst_n_xkn) begin
+        button_sync_reg <= 2'b11;           
+    end else begin
+        button_sync_reg <= {button_sync_reg[0], button_in_xkn};
+    end
+end
+
+// 按键状态稳定检测
+always @(posedge clk_xkn or negedge rst_n_xkn) begin
+    if (!rst_n_xkn) begin
+        debounce_counter <= 0;
+        button_stable <= 1'b1;             
+    end else begin
+        if (button_sync_reg[1] != button_stable) begin
+            if (debounce_counter < DEBOUNCE_TIME) begin
+                debounce_counter <= debounce_counter + 1;
+            end else begin
+                button_stable <= button_sync_reg[1];
+                debounce_counter <= 0;
+            end
+        end else begin
+            debounce_counter <= 0;
+        end
+    end
+end
+
+// 延迟一拍的稳定状态（用于边沿检测）
+always @(posedge clk_xkn or negedge rst_n_xkn) begin
+    if (!rst_n_xkn) begin
+        button_stable_dly <= 1'b1;
+    end else begin
+        button_stable_dly <= button_stable;
+    end
+end
+
+always @(posedge clk_xkn or negedge rst_n_xkn) begin
+    if (!rst_n_xkn) begin
+        button_ed_xkn <= 1'b1;            
+    end else begin
+        button_ed_xkn <= button_stable;   
+    end
+end
+
+endmodule

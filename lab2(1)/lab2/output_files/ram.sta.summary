@@ -1,0 +1,53 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'en'
+Slack : -6.762
+TNS   : -26.133
+
+Type  : Slow 1200mV 85C Model Hold 'en'
+Slack : 1.816
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'addr[0]'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'en'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Slow 1200mV 0C Model Setup 'en'
+Slack : -6.165
+TNS   : -23.691
+
+Type  : Slow 1200mV 0C Model Hold 'en'
+Slack : 1.879
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'addr[0]'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'en'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Fast 1200mV 0C Model Setup 'en'
+Slack : -3.178
+TNS   : -12.499
+
+Type  : Fast 1200mV 0C Model Hold 'en'
+Slack : 0.588
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'en'
+Slack : -3.000
+TNS   : -11.134
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'addr[0]'
+Slack : -3.000
+TNS   : -8.558
+
+------------------------------------------------------------

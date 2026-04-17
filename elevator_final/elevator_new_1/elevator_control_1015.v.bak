@@ -1,0 +1,1020 @@
+module elevator_control_1015 (
+    CLK_50M_yy,
+    RST_N_yy,
+    keyvalue_yy,
+    keyfinish_yy,
+    led_uprequest_flag_yy,
+    led_downrequest_flag_yy,
+    led_inrequest_flag_yy,
+    led_door_flag_yy,
+    led_state_up_yy,
+    led_state_down_yy,
+    num_yy,
+    beep_out_yy,
+    led_open_flag_yy,
+    chaozhong_yy,
+    quick_open_yy,
+    quick_close_yy
+);
+
+input                     CLK_50M_yy;
+input                     RST_N_yy;
+input                     keyfinish_yy;
+input         [4:0]       keyvalue_yy;
+input                     chaozhong_yy;
+input                     quick_open_yy;
+input                     quick_close_yy;
+output wire  [2:0]       led_uprequest_flag_yy;
+output wire  [3:1]       led_downrequest_flag_yy;
+output wire  [3:0]       led_inrequest_flag_yy;
+output wire  [5:0]       led_door_flag_yy;
+output wire              led_state_up_yy;
+output wire              led_state_down_yy;
+output reg   [2:0]       num_yy;
+output wire              beep_out_yy;
+output wire              led_open_flag_yy;
+
+reg          [15:0]      key_yy;
+reg          [15:0]      key_n1_yy;
+reg          [15:0]      key_n2_yy;
+wire         [15:0]      key_fin_yy;
+reg          [23:0]      cnt1_yy;
+reg                      lift_clk_yy;
+reg          [15:0]      cnt2_yy;
+reg                      beep_clk_yy;
+reg          [5:0]       count1_yy;
+reg          [3:0]       request_all_yy;
+reg          [3:0]       up_all_yy;
+reg          [3:0]       down_all_yy;
+reg          [5:0]       lift_state_yy;
+reg          [5:0]       lift_nextstate_yy;
+reg                      up_flag_yy;
+reg                      up_flag_n_yy;
+reg                      down_flag_yy;
+reg                      down_flag_n_yy;
+reg                      beep_control_yy;
+reg                      beep_control_n_yy;
+reg          [5:0]       door_state_yy;
+reg          [3:0]       position_yy;
+reg          [3:0]       pos_out_yy;
+reg                      clear_up_yy;
+reg                      clear_down_yy;
+reg                      clear_up_n1_yy;
+reg                      clear_down_n1_yy;
+reg                      clear_up_n2_yy;
+reg                      clear_down_n2_yy;
+wire                     clear_up_fin_yy;
+wire                     clear_down_fin_yy;
+reg                      led_opening_yy;
+reg                      up_down_flag_yy;
+reg                      up_down_flag_n_yy;
+
+parameter FLOOR1_yy = 4'b0001,
+          FLOOR2_yy = 4'b0010,
+          FLOOR3_yy = 4'b0100,
+          FLOOR4_yy = 4'b1000;
+
+parameter SET_TIME_LIFT_yy = 24'd12_500_000;
+parameter SET_TIME_BEEP_yy = 16'd50_000;
+
+parameter WAIT_yy = 0,
+          UP_yy = 1,
+          DOWN_yy = 2,
+          OPENDOOR1_yy = 3,
+          UPSTOP_yy = 4,
+          DOWNSTOP_yy = 5,
+          CLOSEDOOR1_yy = 6,
+          UP1_yy = 7,
+          UP2_yy = 8,
+          UP3_yy = 10,
+          DOWN1_yy = 11,
+          DOWN2_yy = 12,
+          DOWN3_yy = 13,
+          OPENDOOR2_yy = 14,
+          OPENDOORWAIT1_yy = 15,
+          OPENDOORWAIT2_yy = 16,
+          OPENDOORWAIT3_yy = 17,
+          OPENDOORWAIT4_yy = 18,
+          OPENDOORWAIT5_yy = 19,
+          OPENDOORWAIT6_yy = 20,
+          OPENDOORWAIT7_yy = 21,
+          OPENDOORWAIT8_yy = 22,
+          OPENDOORWAIT9_yy = 21,
+          OPENDOORWAIT10_yy = 22,
+          OPENDOORWAIT11_yy = 23,
+          OPENDOORWAIT12_yy = 24,
+          OPENDOORWAIT13_yy = 25,
+          OPENDOORWAIT14_yy = 26,
+          OPENDOORWAIT15_yy = 27,
+          OPENDOORWAIT16_yy = 28,
+          OPENDOORWAIT_yy = 29,
+          CLOSEDOOR2_yy = 30,
+          STOPON1_yy = 31,
+          UPWAIT_yy = 32,
+          DOWNWAIT_yy = 33,
+          OPENDOOR_yy = 34;
+
+always @ (posedge CLK_50M_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        lift_clk_yy <= 1'b0;
+        cnt1_yy  <= 24'b0;
+    end
+    else if(cnt1_yy == (SET_TIME_LIFT_yy/2) - 1'b1) begin
+        cnt1_yy  <= 24'b0;
+        lift_clk_yy <= ~lift_clk_yy;
+    end
+    else cnt1_yy <= cnt1_yy + 1;
+end
+
+always @ (posedge CLK_50M_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        beep_clk_yy <= 1'b0;
+        cnt2_yy  <= 16'b0;
+    end
+    else if(cnt2_yy == (SET_TIME_BEEP_yy/2) - 1'b1) begin
+        cnt2_yy <= 16'b0;
+        beep_clk_yy <= ~beep_clk_yy;
+    end
+    else cnt2_yy <= cnt2_yy + 1;
+end
+
+always @ (posedge lift_clk_yy) begin
+    if(!RST_N_yy) count1_yy <= 0;
+    else if(lift_nextstate_yy != OPENDOORWAIT_yy) count1_yy <= 0;
+    else if(count1_yy < 17) count1_yy <= count1_yy + 1;
+    else count1_yy <= 0;
+end
+
+always @ (posedge CLK_50M_yy or negedge RST_N_yy) begin
+    if(!RST_N_yy) key_yy <= 16'd0;
+    else case(keyvalue_yy)
+        5'd0:  key_yy <= 16'b0000000000000001;
+        5'd1:  key_yy <= 16'b0000000000000010;
+        5'd2:  key_yy <= 16'b0000000000000100;
+        5'd3:  key_yy <= 16'b0000000000001000;
+        5'd4:  key_yy <= 16'b0000000000010000;
+        5'd5:  key_yy <= 16'b0000000000100000;
+        5'd6:  key_yy <= 16'b0000000001000000;
+        5'd7:  key_yy <= 16'b0000000010000000;
+        5'd8:  key_yy <= 16'b0000000100000000;
+        5'd9:  key_yy <= 16'b0000001000000000;
+        5'd10: key_yy <= 16'b0000010000000000;
+        5'd11: key_yy <= 16'b0000100000000000;
+        5'd12: key_yy <= 16'b0001000000000000;
+        5'd13: key_yy <= 16'b0010000000000000;
+        5'd14: key_yy <= 16'b0100000000000000;
+        5'd15: key_yy <= 16'b1000000000000000;
+        5'd16: key_yy <= 16'b0000000000000000;
+        default: key_yy <= 16'b0000000000000000;
+    endcase
+end
+
+always @ (posedge CLK_50M_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        key_n1_yy <= 16'd0;
+        key_n2_yy <= 16'd0;
+    end
+    else begin
+        key_n1_yy <= key_yy;
+        key_n2_yy <= key_n1_yy;
+    end
+end
+
+assign key_fin_yy = key_n1_yy & (~key_n2_yy);
+
+always @ (posedge CLK_50M_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        clear_up_n1_yy <= 1'd0;
+        clear_down_n1_yy <= 1'd0;
+    end
+    else begin
+        clear_up_n1_yy <= clear_up_yy;
+        clear_down_n1_yy <= clear_down_yy;
+    end
+end
+
+assign clear_up_fin_yy = clear_up_yy & ~clear_up_n1_yy;
+assign clear_down_fin_yy = clear_down_yy & ~clear_down_n1_yy;
+
+always @ (posedge CLK_50M_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        request_all_yy <= 4'd0;
+        up_all_yy <= 4'd0;
+        down_all_yy <= 4'd0;
+    end
+    else begin
+        if(clear_up_yy) begin
+            request_all_yy <= request_all_yy & ~pos_out_yy;
+            if(pos_out_yy == FLOOR4_yy) down_all_yy <= down_all_yy & ~pos_out_yy;
+            else up_all_yy <= up_all_yy & ~pos_out_yy;
+        end
+        else if(clear_down_yy) begin
+            request_all_yy <= request_all_yy & ~pos_out_yy;
+            if(pos_out_yy == FLOOR1_yy) up_all_yy <= up_all_yy & ~pos_out_yy;
+            else down_all_yy <= down_all_yy & ~pos_out_yy;
+        end
+        else case(key_fin_yy)
+            16'b0000000000000010: request_all_yy[0] <= 1;
+            16'b0000000000000100: request_all_yy[1] <= 1;
+            16'b0000000000001000: request_all_yy[2] <= 1;
+            16'b0000000000010000: request_all_yy[3] <= 1;
+            16'b0000000000100000: up_all_yy[0] <= 1'b1;
+            16'b0000000001000000: up_all_yy[1] <= 1'b1;
+            16'b0000000010000000: up_all_yy[2] <= 1'b1;
+            16'b0000000100000000: down_all_yy[1] <= 1'b1;
+            16'b0000001000000000: down_all_yy[2] <= 1'b1;
+            16'b0000010000000000: down_all_yy[3] <= 1'b1;
+            default: ;
+        endcase
+    end
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if(!RST_N_yy) lift_state_yy <= WAIT_yy;
+    else lift_state_yy <= lift_nextstate_yy;
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if(!RST_N_yy) up_down_flag_yy <= 1'b1;
+    else up_down_flag_yy <= up_down_flag_n_yy;
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        clear_up_yy <= 0;
+        clear_down_yy <= 0;
+    end
+    else begin
+        clear_up_yy <= clear_up_n2_yy;
+        clear_down_yy <= clear_down_n2_yy;
+    end
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) begin
+        up_flag_yy <= 0;
+        down_flag_yy <= 0;
+    end
+    else begin
+        up_flag_yy <= up_flag_n_yy;
+        down_flag_yy <= down_flag_n_yy;
+    end
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if (!RST_N_yy) beep_control_yy <= 0;
+    else beep_control_yy <= beep_control_n_yy;
+end
+
+always @ (*) begin
+    case(lift_state_yy)
+        WAIT_yy: begin
+            if(quick_open_yy == 1) begin
+                lift_nextstate_yy <= OPENDOOR1_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(up_down_flag_yy == 1) begin
+                if(((request_all_yy & position_yy) > 0)) begin
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    up_down_flag_n_yy <= up_down_flag_yy;
+                    up_flag_n_yy <= up_flag_yy;
+                    down_flag_n_yy <= down_flag_yy;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    beep_control_n_yy <= 0;
+                end
+                else if(((up_all_yy & position_yy) > 0)) begin
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+                else if((up_all_yy > position_yy) || (down_all_yy > position_yy) || (request_all_yy > position_yy)) begin
+                    lift_nextstate_yy <= UP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+                else if(down_all_yy & position_yy) begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    clear_up_n2_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    up_down_flag_n_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 0;
+                end
+                else if(up_all_yy || down_all_yy || request_all_yy) begin
+                    lift_nextstate_yy <= DOWN_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 0;
+                end
+                else begin
+                    lift_nextstate_yy <= WAIT_yy;
+                    up_down_flag_n_yy <= up_down_flag_yy;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+            end
+            else begin
+                if((request_all_yy & position_yy) > 0) begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= up_flag_yy;
+                    down_flag_n_yy <= down_flag_yy;
+                    beep_control_n_yy <= 0;
+                end
+                else if((down_all_yy & position_yy)) begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 0;
+                end
+                else if(((down_all_yy & FLOOR1_yy) < position_yy && (down_all_yy & FLOOR1_yy)) ||
+                       ((down_all_yy & FLOOR2_yy) < position_yy && (down_all_yy & FLOOR2_yy)) ||
+                       ((down_all_yy & FLOOR3_yy) < position_yy && (down_all_yy & FLOOR3_yy)) ||
+                       ((down_all_yy & FLOOR4_yy) < position_yy && (down_all_yy & FLOOR4_yy)) ||
+                       ((up_all_yy & FLOOR1_yy) < position_yy && (up_all_yy & FLOOR1_yy)) ||
+                       ((up_all_yy & FLOOR2_yy) < position_yy && (up_all_yy & FLOOR2_yy)) ||
+                       ((up_all_yy & FLOOR3_yy) < position_yy && (up_all_yy & FLOOR3_yy)) ||
+                       ((up_all_yy & FLOOR4_yy) < position_yy && (up_all_yy & FLOOR4_yy)) ||
+                       ((request_all_yy & FLOOR1_yy) < position_yy && (request_all_yy & FLOOR1_yy)) ||
+                       ((request_all_yy & FLOOR2_yy) < position_yy && (request_all_yy & FLOOR2_yy)) ||
+                       ((request_all_yy & FLOOR3_yy) < position_yy && (request_all_yy & FLOOR3_yy)) ||
+                       ((request_all_yy & FLOOR4_yy) < position_yy && (request_all_yy & FLOOR4_yy))) begin
+                    lift_nextstate_yy <= DOWN_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 0;
+                end
+                else if(up_all_yy & position_yy) begin
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    clear_up_n2_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    up_down_flag_n_yy <= 1;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+                else if(up_all_yy || down_all_yy || request_all_yy) begin
+                    lift_nextstate_yy <= UP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+                else begin
+                    lift_nextstate_yy <= WAIT_yy;
+                    up_down_flag_n_yy <= up_down_flag_yy;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+            end
+        end
+        
+        UP_yy: begin
+            lift_nextstate_yy <= UP1_yy;
+            up_down_flag_n_yy <= 1;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= 1;
+            down_flag_n_yy <= 0;
+            beep_control_n_yy <= 0;
+        end
+        
+        UP1_yy: begin
+            lift_nextstate_yy <= UP2_yy;
+            up_down_flag_n_yy <= 1;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= 1;
+            down_flag_n_yy <= 0;
+            beep_control_n_yy <= 0;
+        end
+        
+        UP2_yy: begin
+            lift_nextstate_yy <= UP3_yy;
+            up_down_flag_n_yy <= 1;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= 1;
+            down_flag_n_yy <= 0;
+            beep_control_n_yy <= 0;
+        end
+        
+        UP3_yy: begin
+            if((request_all_yy & position_yy) || (up_all_yy & position_yy)) begin
+                if(position_yy == FLOOR4_yy) begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 1;
+                end
+                else begin
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 1;
+                end
+            end
+            else if((request_all_yy > position_yy) || (up_all_yy > position_yy)) begin
+                lift_nextstate_yy <= UP_yy;
+                up_down_flag_n_yy <= 1;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 1;
+                up_flag_n_yy <= 1;
+                down_flag_n_yy <= 0;
+                beep_control_n_yy <= 0;
+            end
+            else if(down_all_yy > 0) begin
+                if((down_all_yy > position_yy) && ((down_all_yy ^ position_yy) > position_yy)) begin
+                    lift_nextstate_yy <= UP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+                else if((down_all_yy & position_yy) || (position_yy < FLOOR4_yy)) begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 1;
+                end
+                else if((down_all_yy & position_yy) && (position_yy == FLOOR4_yy)) begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 1;
+                end
+                else begin
+                    lift_nextstate_yy <= DOWN_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 1;
+                end
+            end
+            else if(request_all_yy || up_all_yy) begin
+                lift_nextstate_yy <= DOWN_yy;
+                up_down_flag_n_yy <= 0;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= 0;
+                down_flag_n_yy <= 1;
+                beep_control_n_yy <= 1;
+            end
+            else begin
+                lift_nextstate_yy <= WAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= 0;
+                down_flag_n_yy <= 0;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        DOWN_yy: begin
+            lift_nextstate_yy <= DOWN1_yy;
+            up_down_flag_n_yy <= 0;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= 0;
+            down_flag_n_yy <= 1;
+            beep_control_n_yy <= 0;
+        end
+        
+        DOWN1_yy: begin
+            lift_nextstate_yy <= DOWN2_yy;
+            up_down_flag_n_yy <= 0;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= 0;
+            down_flag_n_yy <= 1;
+            beep_control_n_yy <= 0;
+        end
+        
+        DOWN2_yy: begin
+            lift_nextstate_yy <= DOWN3_yy;
+            up_down_flag_n_yy <= 0;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= 0;
+            down_flag_n_yy <= 1;
+            beep_control_n_yy <= 0;
+        end
+        
+        DOWN3_yy: begin
+            if((request_all_yy & position_yy) || (down_all_yy & position_yy)) begin
+                if(position_yy == FLOOR1_yy) begin
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 1;
+                end
+                else begin
+                    lift_nextstate_yy <= DOWNSTOP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 1;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 1;
+                end
+            end
+            else if(((request_all_yy & FLOOR1_yy) < position_yy && (request_all_yy & FLOOR1_yy)) ||
+                   ((request_all_yy & FLOOR2_yy) < position_yy && (request_all_yy & FLOOR2_yy)) ||
+                   ((request_all_yy & FLOOR3_yy) < position_yy && (request_all_yy & FLOOR3_yy)) ||
+                   ((request_all_yy & FLOOR4_yy) < position_yy && (request_all_yy & FLOOR4_yy)) ||
+                   ((down_all_yy & FLOOR1_yy) < position_yy && (down_all_yy & FLOOR1_yy)) ||
+                   ((down_all_yy & FLOOR2_yy) < position_yy && (down_all_yy & FLOOR2_yy)) ||
+                   ((down_all_yy & FLOOR3_yy) < position_yy && (down_all_yy & FLOOR3_yy)) ||
+                   ((down_all_yy & FLOOR4_yy) < position_yy && (down_all_yy & FLOOR4_yy))) begin
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                lift_nextstate_yy <= DOWN_yy;
+                up_down_flag_n_yy <= 1;
+                up_flag_n_yy <= 0;
+                down_flag_n_yy <= 1;
+                beep_control_n_yy <= 0;
+            end
+            else if(up_all_yy > 0) begin
+                if(((up_all_yy & FLOOR1_yy) < position_yy && (up_all_yy & FLOOR1_yy)) ||
+                   ((up_all_yy & FLOOR2_yy) < position_yy && (up_all_yy & FLOOR2_yy)) ||
+                   ((up_all_yy & FLOOR3_yy) < position_yy && (up_all_yy & FLOOR3_yy)) ||
+                   ((up_all_yy & FLOOR4_yy) < position_yy && (up_all_yy & FLOOR4_yy))) begin
+                    up_down_flag_n_yy <= 0;
+                    lift_nextstate_yy <= DOWN_yy;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 0;
+                    down_flag_n_yy <= 1;
+                    beep_control_n_yy <= 0;
+                end
+                else if((up_all_yy & position_yy) && (position_yy > FLOOR1_yy)) begin
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    up_down_flag_n_yy <= 0;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 1;
+                end
+                else if((up_all_yy & position_yy) && (position_yy == FLOOR1_yy)) begin
+                    up_down_flag_n_yy <= 1;
+                    lift_nextstate_yy <= UPSTOP_yy;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 1;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 1;
+                end
+                else begin
+                    lift_nextstate_yy <= UP_yy;
+                    up_down_flag_n_yy <= 1;
+                    clear_down_n2_yy <= 0;
+                    clear_up_n2_yy <= 0;
+                    up_flag_n_yy <= 1;
+                    down_flag_n_yy <= 0;
+                    beep_control_n_yy <= 0;
+                end
+            end
+            else if(request_all_yy || down_all_yy) begin
+                up_down_flag_n_yy <= 1;
+                lift_nextstate_yy <= UP_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= 1;
+                down_flag_n_yy <= 0;
+                beep_control_n_yy <= 0;
+            end
+            else begin
+                up_down_flag_n_yy <= 1;
+                lift_nextstate_yy <= WAIT_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= 1;
+                down_flag_n_yy <= 0;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        UPSTOP_yy: begin
+            lift_nextstate_yy <= OPENDOOR_yy;
+            up_down_flag_n_yy <= 1;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= up_flag_yy;
+            down_flag_n_yy <= down_flag_yy;
+            beep_control_n_yy <= 0;
+        end
+        
+        DOWNSTOP_yy: begin
+            lift_nextstate_yy <= OPENDOOR_yy;
+            up_down_flag_n_yy <= 0;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= up_flag_yy;
+            down_flag_n_yy <= down_flag_yy;
+            beep_control_n_yy <= 0;
+        end
+        
+        OPENDOOR_yy: begin
+            lift_nextstate_yy <= OPENDOOR1_yy;
+            up_down_flag_n_yy <= up_down_flag_yy;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= up_flag_yy;
+            down_flag_n_yy <= down_flag_yy;
+            beep_control_n_yy <= 0;
+        end
+        
+        OPENDOOR1_yy: begin
+            if((up_flag_n_yy == 1) && ((up_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 1;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if((down_flag_n_yy == 1) && ((down_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 1;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        OPENDOOR2_yy: begin
+            if((up_flag_n_yy == 1) && ((up_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 1;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if((down_flag_n_yy == 1) && ((down_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 1;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        OPENDOORWAIT_yy: begin
+            if((up_flag_n_yy == 1) && ((up_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 1;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if((down_flag_n_yy == 1) && ((down_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 1;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(chaozhong_yy == 1) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(quick_close_yy == 1) begin
+                lift_nextstate_yy <= CLOSEDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(quick_open_yy == 1) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(count1_yy < 16) begin
+                lift_nextstate_yy <= OPENDOORWAIT_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else begin
+                lift_nextstate_yy <= CLOSEDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        CLOSEDOOR2_yy: begin
+            if((up_flag_n_yy == 1) && ((up_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 1;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if((down_flag_n_yy == 1) && ((down_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 1;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(quick_open_yy == 1) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else begin
+                up_down_flag_n_yy <= up_down_flag_yy;
+                lift_nextstate_yy <= CLOSEDOOR1_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        CLOSEDOOR1_yy: begin
+            if((up_flag_n_yy == 1) && ((up_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 1;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if((down_flag_n_yy == 1) && ((down_all_yy & position_yy) || (request_all_yy & position_yy))) begin
+                lift_nextstate_yy <= OPENDOOR2_yy;
+                up_down_flag_n_yy <= up_down_flag_yy;
+                clear_down_n2_yy <= 1;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else if(quick_open_yy == 1) begin
+                up_down_flag_n_yy <= up_down_flag_yy;
+                lift_nextstate_yy <= OPENDOOR1_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+            else begin
+                up_down_flag_n_yy <= up_down_flag_yy;
+                lift_nextstate_yy <= WAIT_yy;
+                clear_down_n2_yy <= 0;
+                clear_up_n2_yy <= 0;
+                up_flag_n_yy <= up_flag_yy;
+                down_flag_n_yy <= down_flag_yy;
+                beep_control_n_yy <= 0;
+            end
+        end
+        
+        default: begin
+            lift_nextstate_yy <= WAIT_yy;
+            up_down_flag_n_yy <= up_down_flag_yy;
+            clear_down_n2_yy <= 0;
+            clear_up_n2_yy <= 0;
+            up_flag_n_yy <= up_flag_yy;
+            down_flag_n_yy <= down_flag_yy;
+            beep_control_n_yy <= 0;
+        end
+    endcase
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if(!RST_N_yy) begin
+        position_yy <= FLOOR1_yy;
+        door_state_yy <= 6'b000000;
+        led_opening_yy <= 1'b0;
+    end
+    else begin
+        case(lift_nextstate_yy)
+            WAIT_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            UP_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            UP1_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            UP2_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            UP3_yy: begin
+                position_yy <= position_yy << 1'b1;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            DOWN_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            DOWN1_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            DOWN2_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            DOWN3_yy: begin
+                position_yy <= position_yy >> 1;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            UPSTOP_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            DOWNSTOP_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            OPENDOOR_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b000000;
+                led_opening_yy <= 1'b0;
+            end
+            OPENDOOR1_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b001100;
+                led_opening_yy <= 1'b1;
+            end
+            OPENDOOR2_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b011110;
+                led_opening_yy <= 1'b1;
+            end
+            OPENDOORWAIT_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b111111;
+                led_opening_yy <= 1'b1;
+            end
+            CLOSEDOOR2_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b011110;
+                led_opening_yy <= 1'b1;
+            end
+            CLOSEDOOR1_yy: begin
+                position_yy <= position_yy;
+                door_state_yy <= 6'b001100;
+                led_opening_yy <= 1'b1;
+            end
+            default: ;
+        endcase
+    end
+end
+
+always @ (posedge lift_clk_yy or negedge RST_N_yy) begin
+    if(!RST_N_yy) pos_out_yy <= 4'b1;
+    else pos_out_yy <= position_yy;
+end
+
+always @(pos_out_yy) begin
+    case(pos_out_yy)
+        4'b0001 : num_yy = 3'd1;
+        4'b0010 : num_yy = 3'd2;
+        4'b0100 : num_yy = 3'd3;
+        4'b1000 : num_yy = 3'd4;
+        default: ;
+    endcase
+end
+
+assign led_open_flag_yy = led_opening_yy;
+assign beep_out_yy = chaozhong_yy;
+assign led_uprequest_flag_yy = {up_all_yy[2], up_all_yy[1], up_all_yy[0]};
+assign led_downrequest_flag_yy = {down_all_yy[3], down_all_yy[2], down_all_yy[1]};
+assign led_inrequest_flag_yy = request_all_yy;
+assign led_door_flag_yy = door_state_yy;
+assign led_state_up_yy = up_flag_yy;
+assign led_state_down_yy = down_flag_yy;
+
+endmodule

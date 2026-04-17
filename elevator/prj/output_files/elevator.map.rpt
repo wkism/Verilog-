@@ -1,0 +1,741 @@
+Analysis & Synthesis report for elevator
+Wed Dec 17 10:26:32 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |Block1|elevator_control:inst|lift_state
+  9. User-Specified and Inferred Latches
+ 10. Registers Removed During Synthesis
+ 11. General Register Statistics
+ 12. Inverted Register Statistics
+ 13. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 14. Parameter Settings for User Entity Instance: not_p:inst29
+ 15. Parameter Settings for User Entity Instance: elevator_control:inst
+ 16. Parameter Settings for User Entity Instance: key_debounce:inst1
+ 17. Parameter Settings for User Entity Instance: key_debounce:inst2
+ 18. Parameter Settings for User Entity Instance: key_debounce:inst3
+ 19. Parameter Settings for User Entity Instance: key_debounce:inst4
+ 20. Parameter Settings for User Entity Instance: key_debounce:inst5
+ 21. Parameter Settings for User Entity Instance: key_debounce:inst6
+ 22. Parameter Settings for User Entity Instance: key_debounce:inst7
+ 23. Parameter Settings for User Entity Instance: key_debounce:inst8
+ 24. Parameter Settings for User Entity Instance: key_debounce:inst9
+ 25. Parameter Settings for User Entity Instance: key_debounce:inst10
+ 26. Parameter Settings for User Entity Instance: not_p:inst30
+ 27. Parameter Settings for User Entity Instance: not_p:inst31
+ 28. Parameter Settings for User Entity Instance: not_p:inst32
+ 29. Parameter Settings for User Entity Instance: not_p:inst28
+ 30. Parameter Settings for User Entity Instance: not_p:inst26
+ 31. Parameter Settings for User Entity Instance: not_p:inst27
+ 32. Parameter Settings for User Entity Instance: not_p:inst25
+ 33. Parameter Settings for User Entity Instance: not_p:inst1111
+ 34. Elapsed Time Per Partition
+ 35. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Dec 17 10:26:32 2025           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; elevator                                        ;
+; Top-level Entity Name              ; Block1                                          ;
+; Family                             ; Cyclone III                                     ;
+; Total logic elements               ; 739                                             ;
+;     Total combinational functions  ; 682                                             ;
+;     Dedicated logic registers      ; 402                                             ;
+; Total registers                    ; 402                                             ;
+; Total pins                         ; 41                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP3C55F484C8       ;                    ;
+; Top-level entity name                                                      ; Block1             ; elevator           ;
+; Family name                                                                ; Cyclone III        ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 18     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                          ;
++----------------------------------+-----------------+------------------------------------+---------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                ; Library ;
++----------------------------------+-----------------+------------------------------------+---------------------------------------------+---------+
+; ../rtl/not_p.v                   ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/not_p.v            ;         ;
+; ../rtl/slice10.v                 ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/slice10.v          ;         ;
+; ../rtl/concat10.v                ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/concat10.v         ;         ;
+; ../rtl/system_ctrl.v             ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/system_ctrl.v      ;         ;
+; ../rtl/seg_led_static.v          ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/seg_led_static.v   ;         ;
+; ../rtl/key_scanner.v             ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/key_scanner.v      ;         ;
+; ../rtl/key_debounce.v            ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/key_debounce.v     ;         ;
+; ../rtl/Elevator control.v        ; yes             ; User Verilog HDL File              ; E:/24071009/elevator/rtl/Elevator control.v ;         ;
+; ../rtl/Block1.bdf                ; yes             ; User Block Diagram/Schematic File  ; E:/24071009/elevator/rtl/Block1.bdf         ;         ;
++----------------------------------+-----------------+------------------------------------+---------------------------------------------+---------+
+
+
++-------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                 ;
++---------------------------------------------+---------------+
+; Resource                                    ; Usage         ;
++---------------------------------------------+---------------+
+; Estimated Total logic elements              ; 739           ;
+;                                             ;               ;
+; Total combinational functions               ; 682           ;
+; Logic element usage by number of LUT inputs ;               ;
+;     -- 4 input functions                    ; 291           ;
+;     -- 3 input functions                    ; 55            ;
+;     -- <=2 input functions                  ; 336           ;
+;                                             ;               ;
+; Logic elements by mode                      ;               ;
+;     -- normal mode                          ; 433           ;
+;     -- arithmetic mode                      ; 249           ;
+;                                             ;               ;
+; Total registers                             ; 402           ;
+;     -- Dedicated logic registers            ; 402           ;
+;     -- I/O registers                        ; 0             ;
+;                                             ;               ;
+; I/O pins                                    ; 41            ;
+; Embedded Multiplier 9-bit elements          ; 0             ;
+; Maximum fan-out node                        ; sys_clk~input ;
+; Maximum fan-out                             ; 359           ;
+; Total fan-out                               ; 3694          ;
+; Average fan-out                             ; 3.17          ;
++---------------------------------------------+---------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                   ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------+--------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name           ; Library Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------+--------------+
+; |Block1                    ; 682 (1)           ; 402 (0)      ; 0           ; 0            ; 0       ; 0         ; 41   ; 0            ; |Block1                       ; work         ;
+;    |elevator_control:inst| ; 301 (301)         ; 126 (126)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|elevator_control:inst ; work         ;
+;    |key_debounce:inst10|   ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst10   ; work         ;
+;    |key_debounce:inst1|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst1    ; work         ;
+;    |key_debounce:inst2|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst2    ; work         ;
+;    |key_debounce:inst3|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst3    ; work         ;
+;    |key_debounce:inst4|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst4    ; work         ;
+;    |key_debounce:inst5|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst5    ; work         ;
+;    |key_debounce:inst6|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst6    ; work         ;
+;    |key_debounce:inst7|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst7    ; work         ;
+;    |key_debounce:inst8|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst8    ; work         ;
+;    |key_debounce:inst9|    ; 32 (32)           ; 24 (24)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_debounce:inst9    ; work         ;
+;    |key_scanner:inst11|    ; 16 (16)           ; 4 (4)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|key_scanner:inst11    ; work         ;
+;    |seg_led_static:inst12| ; 7 (7)             ; 7 (7)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|seg_led_static:inst12 ; work         ;
+;    |system_ctrl:inst13|    ; 37 (37)           ; 25 (25)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Block1|system_ctrl:inst13    ; work         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |Block1|elevator_control:inst|lift_state                                                                                                                                                                                                                                                                                                                        ;
++-------------------------+-----------------------+-------------------------+----------------------+------------------+------------------+------------------+----------------+----------------+----------------+-----------------------+---------------------+-------------------+----------------------+-----------------+---------------+-----------------+---------------------+
+; Name                    ; lift_state.CLOSEDOOR2 ; lift_state.OPENDOORWAIT ; lift_state.OPENDOOR2 ; lift_state.DOWN3 ; lift_state.DOWN2 ; lift_state.DOWN1 ; lift_state.UP3 ; lift_state.UP2 ; lift_state.UP1 ; lift_state.CLOSEDOOR1 ; lift_state.DOWNSTOP ; lift_state.UPSTOP ; lift_state.OPENDOOR1 ; lift_state.DOWN ; lift_state.UP ; lift_state.WAIT ; lift_state.OPENDOOR ;
++-------------------------+-----------------------+-------------------------+----------------------+------------------+------------------+------------------+----------------+----------------+----------------+-----------------------+---------------------+-------------------+----------------------+-----------------+---------------+-----------------+---------------------+
+; lift_state.WAIT         ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 0               ; 0                   ;
+; lift_state.UP           ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 1             ; 1               ; 0                   ;
+; lift_state.DOWN         ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 1               ; 0             ; 1               ; 0                   ;
+; lift_state.OPENDOOR1    ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 1                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.UPSTOP       ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 1                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.DOWNSTOP     ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 1                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.CLOSEDOOR1   ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 1                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.UP1          ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 1              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.UP2          ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 1              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.UP3          ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 1              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.DOWN1        ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 1                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.DOWN2        ; 0                     ; 0                       ; 0                    ; 0                ; 1                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.DOWN3        ; 0                     ; 0                       ; 0                    ; 1                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.OPENDOOR2    ; 0                     ; 0                       ; 1                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.OPENDOORWAIT ; 0                     ; 1                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.CLOSEDOOR2   ; 1                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 0                   ;
+; lift_state.OPENDOOR     ; 0                     ; 0                       ; 0                    ; 0                ; 0                ; 0                ; 0              ; 0              ; 0              ; 0                     ; 0                   ; 0                 ; 0                    ; 0               ; 0             ; 1               ; 1                   ;
++-------------------------+-----------------------+-------------------------+----------------------+------------------+------------------+------------------+----------------+----------------+----------------+-----------------------+---------------------+-------------------+----------------------+-----------------+---------------+-----------------+---------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; User-Specified and Inferred Latches                                                                      ;
++----------------------------------------------------+----------------------------+------------------------+
+; Latch Name                                         ; Latch Enable Signal        ; Free of Timing Hazards ;
++----------------------------------------------------+----------------------------+------------------------+
+; elevator_control:inst|num[1]                       ; elevator_control:inst|Mux0 ; yes                    ;
+; elevator_control:inst|num[0]                       ; elevator_control:inst|Mux0 ; yes                    ;
+; elevator_control:inst|num[2]                       ; elevator_control:inst|Mux0 ; yes                    ;
+; Number of user-specified and inferred latches = 3  ;                            ;                        ;
++----------------------------------------------------+----------------------------+------------------------+
+Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++--------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                             ;
++---------------------------------------+----------------------------------------+
+; Register name                         ; Reason for Removal                     ;
++---------------------------------------+----------------------------------------+
+; key_scanner:inst11|keyvalue[4]        ; Stuck at GND due to stuck port data_in ;
+; elevator_control:inst|up_all[3]       ; Stuck at GND due to stuck port data_in ;
+; elevator_control:inst|down_all[0]     ; Stuck at GND due to stuck port data_in ;
+; elevator_control:inst|lift_state~4    ; Lost fanout                            ;
+; elevator_control:inst|lift_state~5    ; Lost fanout                            ;
+; elevator_control:inst|lift_state~6    ; Lost fanout                            ;
+; elevator_control:inst|lift_state~7    ; Lost fanout                            ;
+; elevator_control:inst|lift_state~8    ; Lost fanout                            ;
+; Total Number of Removed Registers = 8 ;                                        ;
++---------------------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 402   ;
+; Number of registers using Synchronous Clear  ; 6     ;
+; Number of registers using Synchronous Load   ; 210   ;
+; Number of registers using Asynchronous Clear ; 396   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 24    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; seg_led_static:inst12|seg_led[6]        ; 1       ;
+; elevator_control:inst|position[0]       ; 12      ;
+; elevator_control:inst|up_down_flag      ; 14      ;
+; elevator_control:inst|pos_out[0]        ; 8       ;
+; key_debounce:inst5|key_filter           ; 6       ;
+; key_debounce:inst1|key_filter           ; 6       ;
+; key_debounce:inst7|key_filter           ; 7       ;
+; key_debounce:inst8|key_filter           ; 5       ;
+; key_debounce:inst9|key_filter           ; 6       ;
+; key_debounce:inst6|key_filter           ; 6       ;
+; key_debounce:inst10|key_filter          ; 5       ;
+; key_debounce:inst3|key_filter           ; 6       ;
+; key_debounce:inst2|key_filter           ; 6       ;
+; key_debounce:inst4|key_filter           ; 5       ;
+; key_debounce:inst5|key_d1               ; 3       ;
+; key_debounce:inst1|key_d1               ; 3       ;
+; key_debounce:inst7|key_d1               ; 3       ;
+; key_debounce:inst8|key_d1               ; 3       ;
+; key_debounce:inst9|key_d1               ; 2       ;
+; key_debounce:inst6|key_d1               ; 3       ;
+; key_debounce:inst10|key_d1              ; 3       ;
+; key_debounce:inst3|key_d1               ; 3       ;
+; key_debounce:inst2|key_d1               ; 3       ;
+; key_debounce:inst4|key_d1               ; 3       ;
+; key_debounce:inst5|key_d0               ; 3       ;
+; key_debounce:inst1|key_d0               ; 3       ;
+; key_debounce:inst7|key_d0               ; 3       ;
+; key_debounce:inst8|key_d0               ; 3       ;
+; key_debounce:inst9|key_d0               ; 2       ;
+; key_debounce:inst6|key_d0               ; 3       ;
+; key_debounce:inst10|key_d0              ; 3       ;
+; key_debounce:inst3|key_d0               ; 3       ;
+; key_debounce:inst2|key_d0               ; 3       ;
+; key_debounce:inst4|key_d0               ; 3       ;
+; Total number of inverted registers = 34 ;         ;
++-----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------+
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |Block1|elevator_control:inst|count1[0]      ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst1|cnt[20]           ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst2|cnt[10]           ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst3|cnt[10]           ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst4|cnt[4]            ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst5|cnt[8]            ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst6|cnt[15]           ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst7|cnt[20]           ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst8|cnt[20]           ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst9|cnt[0]            ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 42 LEs               ; 0 LEs                  ; Yes        ; |Block1|key_debounce:inst10|cnt[12]          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |Block1|elevator_control:inst|position[1]    ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 0 LEs                ; 8 LEs                  ; Yes        ; |Block1|elevator_control:inst|request_all[1] ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 0 LEs                ; 9 LEs                  ; Yes        ; |Block1|elevator_control:inst|up_all[1]      ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 0 LEs                ; 9 LEs                  ; Yes        ; |Block1|elevator_control:inst|down_all[1]    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------+
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst29 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 1     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: elevator_control:inst ;
++----------------+--------------------------+------------------------+
+; Parameter Name ; Value                    ; Type                   ;
++----------------+--------------------------+------------------------+
+; FLOOR1         ; 0001                     ; Unsigned Binary        ;
+; FLOOR2         ; 0010                     ; Unsigned Binary        ;
+; FLOOR3         ; 0100                     ; Unsigned Binary        ;
+; FLOOR4         ; 1000                     ; Unsigned Binary        ;
+; SET_TIME_LIFT  ; 101111101011110000100000 ; Unsigned Binary        ;
+; SET_TIME_BEEP  ; 1100001101010000         ; Unsigned Binary        ;
+; WAIT           ; 0                        ; Signed Integer         ;
+; UP             ; 1                        ; Signed Integer         ;
+; DOWN           ; 2                        ; Signed Integer         ;
+; OPENDOOR1      ; 3                        ; Signed Integer         ;
+; UPSTOP         ; 4                        ; Signed Integer         ;
+; DOWNSTOP       ; 5                        ; Signed Integer         ;
+; CLOSEDOOR1     ; 6                        ; Signed Integer         ;
+; UP1            ; 7                        ; Signed Integer         ;
+; UP2            ; 8                        ; Signed Integer         ;
+; UP3            ; 10                       ; Signed Integer         ;
+; DOWN1          ; 11                       ; Signed Integer         ;
+; DOWN2          ; 12                       ; Signed Integer         ;
+; DOWN3          ; 13                       ; Signed Integer         ;
+; OPENDOOR2      ; 14                       ; Signed Integer         ;
+; OPENDOORWAIT1  ; 15                       ; Signed Integer         ;
+; OPENDOORWAIT2  ; 16                       ; Signed Integer         ;
+; OPENDOORWAIT3  ; 17                       ; Signed Integer         ;
+; OPENDOORWAIT4  ; 18                       ; Signed Integer         ;
+; OPENDOORWAIT5  ; 19                       ; Signed Integer         ;
+; OPENDOORWAIT6  ; 20                       ; Signed Integer         ;
+; OPENDOORWAIT7  ; 21                       ; Signed Integer         ;
+; OPENDOORWAIT8  ; 22                       ; Signed Integer         ;
+; OPENDOORWAIT9  ; 21                       ; Signed Integer         ;
+; OPENDOORWAIT10 ; 22                       ; Signed Integer         ;
+; OPENDOORWAIT11 ; 23                       ; Signed Integer         ;
+; OPENDOORWAIT12 ; 24                       ; Signed Integer         ;
+; OPENDOORWAIT13 ; 25                       ; Signed Integer         ;
+; OPENDOORWAIT14 ; 26                       ; Signed Integer         ;
+; OPENDOORWAIT15 ; 27                       ; Signed Integer         ;
+; OPENDOORWAIT16 ; 28                       ; Signed Integer         ;
+; OPENDOORWAIT   ; 29                       ; Signed Integer         ;
+; CLOSEDOOR2     ; 30                       ; Signed Integer         ;
+; STOPON1        ; 31                       ; Signed Integer         ;
+; UPWAIT         ; 32                       ; Signed Integer         ;
+; DOWNWAIT       ; 33                       ; Signed Integer         ;
+; OPENDOOR       ; 34                       ; Signed Integer         ;
++----------------+--------------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst1 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst2 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst3 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst4 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst5 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst6 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst7 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst8 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst9 ;
++----------------+-----------------------+------------------------+
+; Parameter Name ; Value                 ; Type                   ;
++----------------+-----------------------+------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary        ;
++----------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debounce:inst10 ;
++----------------+-----------------------+-------------------------+
+; Parameter Name ; Value                 ; Type                    ;
++----------------+-----------------------+-------------------------+
+; CNT_MAX        ; 011110100001001000000 ; Unsigned Binary         ;
++----------------+-----------------------+-------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst30 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 1     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst31 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 1     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst32 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 1     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst28 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 6     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst26 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 3     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst27 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 4     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst25 ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; n              ; 3     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: not_p:inst1111 ;
++----------------+-------+------------------------------------+
+; Parameter Name ; Value ; Type                               ;
++----------------+-------+------------------------------------+
+; n              ; 7     ; Signed Integer                     ;
++----------------+-------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Wed Dec 17 10:26:30 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off elevator -c elevator
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/not_p.v
+    Info (12023): Found entity 1: not_p
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/slice10.v
+    Info (12023): Found entity 1: slice10
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/concat10.v
+    Info (12023): Found entity 1: concat
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/system_ctrl.v
+    Info (12023): Found entity 1: system_ctrl
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/seg_led_static.v
+    Info (12023): Found entity 1: seg_led_static
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/key_scanner.v
+    Info (12023): Found entity 1: key_scanner
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/key_debounce.v
+    Info (12023): Found entity 1: key_debounce
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/elevator control.v
+    Info (12023): Found entity 1: elevator_control
+Info (12021): Found 1 design units, including 1 entities, in source file /24071009/elevator/rtl/block1.bdf
+    Info (12023): Found entity 1: Block1
+Warning (10236): Verilog HDL Implicit Net warning at Elevator control.v(65): created implicit net for "up_request_flag"
+Warning (10236): Verilog HDL Implicit Net warning at Elevator control.v(66): created implicit net for "down_request_flag"
+Info (12127): Elaborating entity "Block1" for the top level hierarchy
+Warning (275011): Block or symbol "not_p" of instance "inst27" overlaps another block or symbol
+Info (12128): Elaborating entity "not_p" for hierarchy "not_p:inst29"
+Info (12128): Elaborating entity "elevator_control" for hierarchy "elevator_control:inst"
+Warning (10036): Verilog HDL or VHDL warning at Elevator control.v(65): object "up_request_flag" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at Elevator control.v(66): object "down_request_flag" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at Elevator control.v(48): object "beep_control" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at Elevator control.v(58): object "clear_up_fin" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at Elevator control.v(59): object "clear_down_fin" assigned a value but never read
+Warning (10230): Verilog HDL assignment warning at Elevator control.v(129): truncated value with size 32 to match size of target (24)
+Warning (10230): Verilog HDL assignment warning at Elevator control.v(141): truncated value with size 32 to match size of target (16)
+Warning (10230): Verilog HDL assignment warning at Elevator control.v(151): truncated value with size 32 to match size of target (6)
+Info (10264): Verilog HDL Case Statement information at Elevator control.v(227): all case item expressions in this case statement are onehot
+Warning (10240): Verilog HDL Always Construct warning at Elevator control.v(297): inferring latch(es) for variable "beep_control_n", which holds its previous value in one or more paths through the always construct
+Info (10264): Verilog HDL Case Statement information at Elevator control.v(1046): all case item expressions in this case statement are onehot
+Warning (10240): Verilog HDL Always Construct warning at Elevator control.v(1045): inferring latch(es) for variable "num", which holds its previous value in one or more paths through the always construct
+Info (10041): Inferred latch for "num[0]" at Elevator control.v(1045)
+Info (10041): Inferred latch for "num[1]" at Elevator control.v(1045)
+Info (10041): Inferred latch for "num[2]" at Elevator control.v(1045)
+Info (12128): Elaborating entity "system_ctrl" for hierarchy "system_ctrl:inst13"
+Info (12128): Elaborating entity "key_scanner" for hierarchy "key_scanner:inst11"
+Info (12128): Elaborating entity "concat" for hierarchy "concat:inst15"
+Info (12128): Elaborating entity "key_debounce" for hierarchy "key_debounce:inst1"
+Info (12128): Elaborating entity "slice10" for hierarchy "slice10:inst14"
+Info (12128): Elaborating entity "not_p" for hierarchy "not_p:inst28"
+Info (12128): Elaborating entity "not_p" for hierarchy "not_p:inst26"
+Info (12128): Elaborating entity "not_p" for hierarchy "not_p:inst27"
+Info (12128): Elaborating entity "not_p" for hierarchy "not_p:inst1111"
+Info (12128): Elaborating entity "seg_led_static" for hierarchy "seg_led_static:inst12"
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(34): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(35): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(36): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(37): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(38): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(39): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(40): case item expression never matches the case expression
+Warning (10199): Verilog HDL Case Statement warning at seg_led_static.v(41): case item expression never matches the case expression
+Warning (13012): Latch elevator_control:inst|num[1] has unsafe behavior
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal elevator_control:inst|pos_out[2]
+Warning (13012): Latch elevator_control:inst|num[0] has unsafe behavior
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal elevator_control:inst|pos_out[0]
+Warning (13012): Latch elevator_control:inst|num[2] has unsafe behavior
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal elevator_control:inst|pos_out[0]
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13004): Presettable and clearable registers converted to equivalent circuits with latches. Registers power-up to an undefined state, and DEVCLRn places the registers in an undefined state.
+    Warning (13310): Register "elevator_control:inst|down_all[3]" is converted into an equivalent circuit using register "elevator_control:inst|down_all[3]~_emulated" and latch "elevator_control:inst|down_all[3]~1"
+    Warning (13310): Register "elevator_control:inst|down_all[2]" is converted into an equivalent circuit using register "elevator_control:inst|down_all[2]~_emulated" and latch "elevator_control:inst|down_all[2]~5"
+    Warning (13310): Register "elevator_control:inst|down_all[1]" is converted into an equivalent circuit using register "elevator_control:inst|down_all[1]~_emulated" and latch "elevator_control:inst|down_all[1]~9"
+    Warning (13310): Register "elevator_control:inst|request_all[3]" is converted into an equivalent circuit using register "elevator_control:inst|request_all[3]~_emulated" and latch "elevator_control:inst|request_all[3]~1"
+    Warning (13310): Register "elevator_control:inst|request_all[2]" is converted into an equivalent circuit using register "elevator_control:inst|request_all[2]~_emulated" and latch "elevator_control:inst|request_all[2]~5"
+    Warning (13310): Register "elevator_control:inst|request_all[1]" is converted into an equivalent circuit using register "elevator_control:inst|request_all[1]~_emulated" and latch "elevator_control:inst|request_all[1]~9"
+    Warning (13310): Register "elevator_control:inst|request_all[0]" is converted into an equivalent circuit using register "elevator_control:inst|request_all[0]~_emulated" and latch "elevator_control:inst|request_all[0]~13"
+    Warning (13310): Register "elevator_control:inst|up_all[2]" is converted into an equivalent circuit using register "elevator_control:inst|up_all[2]~_emulated" and latch "elevator_control:inst|up_all[2]~1"
+    Warning (13310): Register "elevator_control:inst|up_all[1]" is converted into an equivalent circuit using register "elevator_control:inst|up_all[1]~_emulated" and latch "elevator_control:inst|up_all[1]~5"
+    Warning (13310): Register "elevator_control:inst|up_all[0]" is converted into an equivalent circuit using register "elevator_control:inst|up_all[0]~_emulated" and latch "elevator_control:inst|up_all[0]~9"
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 5 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 795 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 14 input pins
+    Info (21059): Implemented 27 output pins
+    Info (21061): Implemented 754 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 39 warnings
+    Info: Peak virtual memory: 4594 megabytes
+    Info: Processing ended: Wed Dec 17 10:26:32 2025
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

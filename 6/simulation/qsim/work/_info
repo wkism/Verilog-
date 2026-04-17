@@ -1,0 +1,81 @@
+m255
+K3
+13
+cModel Technology
+Z0 dD:\shuziluoji\pre\6\simulation\qsim
+vled
+Z1 !s100 @_ldQgYOh7_jd^fB@aVzJ2
+Z2 I;o?23JoKbeS>QF9RG1XjJ2
+Z3 VBM8zeOcZg3DB?k>kD86>c1
+Z4 dD:\shuziluoji\6\simulation\qsim
+Z5 w1765378351
+Z6 8led.vo
+Z7 Fled.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|led.vo|
+Z10 o-work work -O0
+!i10b 1
+!s85 0
+Z11 !s108 1765378353.180000
+Z12 !s107 led.vo|
+!s101 -O0
+vled_vlg_check_tst
+!i10b 1
+Z13 !s100 S[:baGkRI`;>0b4@NmToA0
+Z14 I<XfdkA43@Kl5mG3L@`mWF2
+Z15 VAfBE3YKEQni@ePIliVe5g3
+R4
+Z16 w1765378350
+Z17 8led.vt
+Z18 Fled.vt
+L0 61
+R8
+r1
+!s85 0
+31
+Z19 !s108 1765378353.329000
+Z20 !s107 led.vt|
+Z21 !s90 -work|work|led.vt|
+!s101 -O0
+R10
+vled_vlg_sample_tst
+!i10b 1
+Z22 !s100 fK3E5GojY:hfhiB8XFn0i2
+Z23 I>Rg]CZ0Bn]0lomRl6gZK_2
+Z24 V;5S`QOcER3d_U^VK>]_9_0
+R4
+R16
+R17
+R18
+L0 29
+R8
+r1
+!s85 0
+31
+R19
+R20
+R21
+!s101 -O0
+R10
+vled_vlg_vec_tst
+!i10b 1
+!s100 NTzQl>4<3Ei<2Flm9U89A2
+IENg[o4obAlm5:d_=_9ehz0
+Z25 Vdm8lbF5f_UlGb1KcfG3C@0
+R4
+R16
+R17
+R18
+Z26 L0 525
+R8
+r1
+!s85 0
+31
+R19
+R20
+R21
+!s101 -O0
+R10

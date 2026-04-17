@@ -1,0 +1,125 @@
+m255
+K3
+13
+cModel Technology
+Z0 dE:\24071009\lab4\simulation\modelsim
+vchoose8_1
+I5HfA455=TcFf?nC0R^a5Y2
+Vfk:0ADMd3>ikAIh4dYb]C0
+Z1 dE:\24071009\lab4\simulation\modelsim
+w1763793034
+8E:/24071009/lab4/choose8_1.v
+FE:/24071009/lab4/choose8_1.v
+L0 1
+Z2 OV;L;10.1d;51
+r1
+31
+Z3 o-vlog01compat -work work -O0
+Z4 !s92 -vlog01compat -work work +incdir+E:/24071009/lab4 -O0
+!i10b 1
+!s100 g`FNIX>G8ZMGNDoPFll7C2
+!s85 0
+!s108 1763793711.636000
+!s107 E:/24071009/lab4/choose8_1.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab4|E:/24071009/lab4/choose8_1.v|
+!s101 -O0
+vdynamic_scan
+I>z;XI9Tf:`_`>K?QcF>J70
+VAk3I`9`bJ`S3V=Xf2?:oO3
+R1
+w1763792773
+8E:/24071009/lab4/dynamic_scan.v
+FE:/24071009/lab4/dynamic_scan.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 bdfhP:]Bl1^>KK_DnSkP[0
+!s85 0
+!s108 1763793711.556000
+!s107 E:/24071009/lab4/dynamic_scan.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab4|E:/24071009/lab4/dynamic_scan.v|
+!s101 -O0
+vfrequency_divider
+IaBOckTjLU>;F^alY5`^GS0
+VlcZ5RKYefV;hGDok5]`]O2
+R1
+w1763793686
+8E:/24071009/lab4/frequency_divider.v
+FE:/24071009/lab4/frequency_divider.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 Vzj=Cc<@h``96BbURK]gX1
+!s85 0
+!s108 1763793711.515000
+!s107 E:/24071009/lab4/frequency_divider.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab4|E:/24071009/lab4/frequency_divider.v|
+!s101 -O0
+vmove
+IoGJ5^2]]Y5_eP^Q0VCFJh0
+Vim:iazG6?IiJ7kG<ZDB`33
+R1
+w1763793163
+8E:/24071009/lab4/move.v
+FE:/24071009/lab4/move.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 O2QB2l7Xj:=HmhhXjTc[a1
+!s85 0
+!s108 1763793711.676000
+!s107 E:/24071009/lab4/move.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab4|E:/24071009/lab4/move.v|
+!s101 -O0
+vmove_tb
+!i10b 1
+!s100 6L6IVmA37Hk4a^[Lb_4dg2
+ITPPQLXShlVC;;`V4I_M^Q3
+Vf8EE3hoD7j1`HaJiizb>b2
+R1
+w1763792316
+8E:/24071009/lab4/move_tb.v
+FE:/24071009/lab4/move_tb.v
+L0 1
+R2
+r1
+!s85 0
+31
+!s108 1763793711.725000
+!s107 E:/24071009/lab4/move_tb.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab4|E:/24071009/lab4/move_tb.v|
+!s101 -O0
+R3
+R4
+vseg_7
+I9_ZNNBhcHI[>zi<RkM?Bg2
+VP3K7T0Ue57zYCMkV2ILRd0
+R1
+w1763792285
+8E:/24071009/lab4/seg_7.v
+FE:/24071009/lab4/seg_7.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 bXL9HmR8^U`B:^D;I;^^S3
+!s85 0
+!s108 1763793711.596000
+!s107 E:/24071009/lab4/seg_7.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab4|E:/24071009/lab4/seg_7.v|
+!s101 -O0

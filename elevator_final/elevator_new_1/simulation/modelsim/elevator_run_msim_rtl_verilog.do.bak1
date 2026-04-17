@@ -1,0 +1,27 @@
+transcript on
+if {[file exists rtl_work]} {
+	vdel -lib rtl_work -all
+}
+vlib rtl_work
+vmap work rtl_work
+
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/system_debounce_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/button_debounce_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/key_scanner_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/concat_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/fan_1bit_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/fan_3bit_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/fan_4bit_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/fan_6bit_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/elevator_control_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/seg_led_static_1015.v}
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/elevator_system_top_1015.v}
+
+vlog -vlog01compat -work work +incdir+E:/24071009/lab7_2/lab7 {E:/24071009/lab7_2/lab7/test_elevator_1015.v}
+
+vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs="+acc"  test_elevator_1015
+
+add wave *
+view structure
+view signals
+run -all

@@ -1,0 +1,65 @@
+m255
+K3
+13
+cModel Technology
+Z0 dE:\24071009\lab2(1)\lab2\simulation\modelsim
+vram
+IJa5B1WDP8INd]13J^H[i@2
+VDEXZ@lU3VZdhEIXNiWgYI2
+Z1 dE:\24071009\lab2(1)\lab2\simulation\modelsim
+w1763022746
+8E:/24071009/lab2(1)/lab2/ram.v
+FE:/24071009/lab2(1)/lab2/ram.v
+L0 1
+Z2 OV;L;10.1d;51
+r1
+31
+Z3 o-vlog01compat -work work -O0
+Z4 !s92 -vlog01compat -work work +incdir+E:/24071009/lab2(1)/lab2 -O0
+!i10b 1
+!s100 H;4_:fiUEj_ncdeVO4kch2
+!s85 0
+!s108 1763107311.117000
+!s107 E:/24071009/lab2(1)/lab2/ram.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab2(1)/lab2|E:/24071009/lab2(1)/lab2/ram.v|
+!s101 -O0
+vram_tb
+!i10b 1
+!s100 dmhMlc8zUWQI7kUC91`612
+I:ffHE[N`0akBMPYBGCT:C2
+VCRW2<UhheaW;LIL2_B5o31
+R1
+w1763107258
+8E:/24071009/lab2(1)/lab2/simulation/modelsim/ram.vt
+FE:/24071009/lab2(1)/lab2/simulation/modelsim/ram.vt
+L0 3
+R2
+r1
+!s85 0
+31
+!s108 1763107311.190000
+!s107 E:/24071009/lab2(1)/lab2/simulation/modelsim/ram.vt|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab2(1)/lab2/simulation/modelsim|E:/24071009/lab2(1)/lab2/simulation/modelsim/ram.vt|
+!s101 -O0
+R3
+!s92 -vlog01compat -work work +incdir+E:/24071009/lab2(1)/lab2/simulation/modelsim -O0
+vseg_71
+I58Se<N9Im^J2KzPQ0nN192
+VXc=lWb>94J@>j51KeR4U71
+R1
+w1763016294
+8E:/24071009/lab2(1)/lab2/seg_71.v
+FE:/24071009/lab2(1)/lab2/seg_71.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 :X95;<QAzHMf5Lnn>60l[0
+!s85 0
+!s108 1763107311.154000
+!s107 E:/24071009/lab2(1)/lab2/seg_71.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+E:/24071009/lab2(1)/lab2|E:/24071009/lab2(1)/lab2/seg_71.v|
+!s101 -O0

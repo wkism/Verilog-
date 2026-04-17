@@ -1,0 +1,38 @@
+module many_frequency_divider(
+    input clk_50mhz,
+    input rst,
+    output clk_1hz,
+    output clk_10hz, 
+    output clk_100hz,
+    output clk_1khz
+);
+
+// 1Hz分频器 
+frequency_divider #(.N(50000000)) div_1hz(
+    .clk_50mhz(clk_50mhz),
+    .rst(rst),
+    .clk_out(clk_1hz)
+);
+
+// 10Hz分频器  
+frequency_divider #(.N(5000000)) div_10hz(
+    .clk_50mhz(clk_50mhz),
+    .rst(rst),
+    .clk_out(clk_10hz)
+);
+
+// 100Hz分频器 
+frequency_divider #(.N(500000)) div_100hz(
+    .clk_50mhz(clk_50mhz),
+    .rst(rst), 
+    .clk_out(clk_100hz)
+);
+
+// 1KHz分频器 
+frequency_divider #(.N(50000)) div_1khz(
+    .clk_50mhz(clk_50mhz),
+    .rst(rst),
+    .clk_out(clk_1khz)
+);
+
+endmodule

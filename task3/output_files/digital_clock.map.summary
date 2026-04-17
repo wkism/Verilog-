@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Apr 13 13:30:54 2026
+Quartus II 64-Bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition
+Revision Name : digital_clock
+Top-level Entity Name : digital_clock
+Family : Cyclone III
+Total logic elements : 1,029
+    Total combinational functions : 1,023
+    Dedicated logic registers : 231
+Total registers : 231
+Total pins : 22
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

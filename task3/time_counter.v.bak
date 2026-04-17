@@ -1,0 +1,92 @@
+// ============================================================
+// 模块名：time_counter
+// 功能：BCD格式时/分/秒计数，支持校时设置
+// 格式：hour/min/sec 均为BCD码
+//       高4位=十位，低4位=个位
+// ============================================================
+module time_counter (
+    input  wire       clk_1hz,
+    input  wire       clk,
+    input  wire       rst_n,
+    input  wire       set_time_en,
+    input  wire       set_hour_add,
+    input  wire       set_min_add,
+    input  wire       confirm,
+    output reg  [7:0] hour,
+    output reg  [7:0] min,
+    output reg  [7:0] sec
+);
+
+    // ---- BCD加1函数任务 ----
+    // 小时BCD+1（00-23）
+    task bcd_hour_inc;
+        output [7:0] h;
+        input  [7:0] h_in;
+        begin
+            if (h_in == 8'h23)
+                h = 8'h00;
+            else if (h_in[3:0] == 4'h9)
+                h = {h_in[7:4] + 4'h1, 4'h0};
+            else
+                h = h_in + 8'h01;
+        end
+    endtask
+
+    // 分/秒BCD+1（00-59）
+    task bcd_minsec_inc;
+        output [7:0] ms;
+        input  [7:0] ms_in;
+        begin
+            if (ms_in == 8'h59)
+                ms = 8'h00;
+            else if (ms_in[3:0] == 4'h9)
+                ms = {ms_in[7:4] + 4'h1, 4'h0};
+            else
+                ms = ms_in + 8'h01;
+        end
+    endtask
+
+    reg counting_en;
+
+    // ---- 秒计数（由1Hz时钟驱动）----
+    always @(posedge clk_1hz or negedge rst_n) begin
+        if (!rst_n) begin
+            hour       <= 8'h00;
+            min        <= 8'h00;
+            sec        <= 8'h00;
+            counting_en <= 1'b1;
+        end
+        else if (!set_time_en && counting_en) begin
+            // 正常走时
+            if (sec == 8'h59) begin
+                sec <= 8'h00;
+                if (min == 8'h59) begin
+                    min <= 8'h00;
+                    bcd_hour_inc(hour, hour);
+                end
+                else
+                    bcd_minsec_inc(min, min);
+            end
+            else
+                bcd_minsec_inc(sec, sec);
+        end
+    end
+
+    // ---- 时间设置（由系统时钟驱动，响应按键脉冲）----
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            counting_en <= 1'b1;
+        else begin
+            if (set_time_en) begin
+                counting_en <= 1'b0;
+                if (set_hour_add)
+                    bcd_hour_inc(hour, hour);
+                if (set_min_add)
+                    bcd_minsec_inc(min, min);
+            end
+            if (confirm)
+                counting_en <= 1'b1;
+        end
+    end
+
+endmodule

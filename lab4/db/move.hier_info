@@ -1,0 +1,119 @@
+|move
+sys_clk => sys_clk.IN1
+en => en.IN1
+data1[0] => data1[0].IN1
+data1[1] => data1[1].IN1
+data1[2] => data1[2].IN1
+data1[3] => data1[3].IN1
+data2[0] => data2[0].IN1
+data2[1] => data2[1].IN1
+data2[2] => data2[2].IN1
+data2[3] => data2[3].IN1
+ds1 <= dynamic_scan:scanner.ds1
+ds2 <= dynamic_scan:scanner.ds2
+ds3 <= dynamic_scan:scanner.ds3
+ds4 <= dynamic_scan:scanner.ds4
+ds5 <= dynamic_scan:scanner.ds5
+ds6 <= dynamic_scan:scanner.ds6
+ds7 <= dynamic_scan:scanner.ds7
+ds8 <= dynamic_scan:scanner.ds8
+a <= seg_7:segment_decoder.a
+b <= seg_7:segment_decoder.b
+c <= seg_7:segment_decoder.c
+d <= seg_7:segment_decoder.d
+e <= seg_7:segment_decoder.e
+f <= seg_7:segment_decoder.f
+g <= seg_7:segment_decoder.g
+
+
+|move|frequency_divider:freq_div_1k
+sys_clk => clk_out~reg0.CLK
+sys_clk => cnt[0].CLK
+sys_clk => cnt[1].CLK
+sys_clk => cnt[2].CLK
+sys_clk => cnt[3].CLK
+sys_clk => cnt[4].CLK
+sys_clk => cnt[5].CLK
+sys_clk => cnt[6].CLK
+sys_clk => cnt[7].CLK
+sys_clk => cnt[8].CLK
+sys_clk => cnt[9].CLK
+sys_clk => cnt[10].CLK
+sys_clk => cnt[11].CLK
+sys_clk => cnt[12].CLK
+sys_clk => cnt[13].CLK
+sys_clk => cnt[14].CLK
+sys_clk => cnt[15].CLK
+clk_out <= clk_out~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|move|dynamic_scan:scanner
+clk => ds8~reg0.CLK
+clk => ds7~reg0.CLK
+clk => ds6~reg0.CLK
+clk => ds5~reg0.CLK
+clk => ds4~reg0.CLK
+clk => ds3~reg0.CLK
+clk => ds2~reg0.CLK
+clk => ds1~reg0.CLK
+clk => sel[0]~reg0.CLK
+clk => sel[1]~reg0.CLK
+clk => sel[2]~reg0.CLK
+sel[0] <= sel[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+sel[1] <= sel[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+sel[2] <= sel[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds1 <= ds1~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds2 <= ds2~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds3 <= ds3~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds4 <= ds4~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds5 <= ds5~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds6 <= ds6~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds7 <= ds7~reg0.DB_MAX_OUTPUT_PORT_TYPE
+ds8 <= ds8~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|move|choose8_1:data_selector
+en => data[0]$latch.LATCH_ENABLE
+en => data[1]$latch.LATCH_ENABLE
+en => data[2]$latch.LATCH_ENABLE
+en => data[3]$latch.LATCH_ENABLE
+sel[0] => Mux0.IN8
+sel[0] => Mux1.IN8
+sel[0] => Mux2.IN8
+sel[0] => Mux3.IN8
+sel[1] => Mux0.IN7
+sel[1] => Mux1.IN7
+sel[1] => Mux2.IN7
+sel[1] => Mux3.IN7
+sel[2] => Mux0.IN6
+sel[2] => Mux1.IN6
+sel[2] => Mux2.IN6
+sel[2] => Mux3.IN6
+data1[0] => Mux3.IN9
+data1[1] => Mux2.IN9
+data1[2] => Mux1.IN9
+data1[3] => Mux0.IN9
+data2[0] => Mux3.IN10
+data2[1] => Mux2.IN10
+data2[2] => Mux1.IN10
+data2[3] => Mux0.IN10
+data[0] <= data[0]$latch.DB_MAX_OUTPUT_PORT_TYPE
+data[1] <= data[1]$latch.DB_MAX_OUTPUT_PORT_TYPE
+data[2] <= data[2]$latch.DB_MAX_OUTPUT_PORT_TYPE
+data[3] <= data[3]$latch.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|move|seg_7:segment_decoder
+data[0] => Decoder0.IN3
+data[1] => Decoder0.IN2
+data[2] => Decoder0.IN1
+data[3] => Decoder0.IN0
+a <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+b <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+c <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+d <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+e <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+f <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+g <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+
+

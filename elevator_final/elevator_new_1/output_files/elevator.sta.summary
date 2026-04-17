@@ -1,0 +1,77 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'sys_clk_yy'
+Slack : -5.159
+TNS   : -376.175
+
+Type  : Slow 1200mV 85C Model Setup 'cur_position[0]'
+Slack : -3.927
+TNS   : -9.980
+
+Type  : Slow 1200mV 85C Model Hold 'cur_position[0]'
+Slack : -4.219
+TNS   : -6.492
+
+Type  : Slow 1200mV 85C Model Hold 'sys_clk_yy'
+Slack : -0.830
+TNS   : -5.483
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'sys_clk_yy'
+Slack : -3.000
+TNS   : -184.414
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'cur_position[0]'
+Slack : -1.813
+TNS   : -51.032
+
+Type  : Slow 1200mV 0C Model Setup 'sys_clk_yy'
+Slack : -4.839
+TNS   : -349.192
+
+Type  : Slow 1200mV 0C Model Setup 'cur_position[0]'
+Slack : -3.767
+TNS   : -9.529
+
+Type  : Slow 1200mV 0C Model Hold 'cur_position[0]'
+Slack : -4.065
+TNS   : -6.349
+
+Type  : Slow 1200mV 0C Model Hold 'sys_clk_yy'
+Slack : -0.845
+TNS   : -5.233
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'sys_clk_yy'
+Slack : -3.000
+TNS   : -184.486
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'cur_position[0]'
+Slack : -1.715
+TNS   : -46.917
+
+Type  : Fast 1200mV 0C Model Setup 'sys_clk_yy'
+Slack : -1.800
+TNS   : -102.551
+
+Type  : Fast 1200mV 0C Model Setup 'cur_position[0]'
+Slack : -1.324
+TNS   : -3.369
+
+Type  : Fast 1200mV 0C Model Hold 'cur_position[0]'
+Slack : -1.845
+TNS   : -2.711
+
+Type  : Fast 1200mV 0C Model Hold 'sys_clk_yy'
+Slack : -0.542
+TNS   : -4.585
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'sys_clk_yy'
+Slack : -3.000
+TNS   : -131.230
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'cur_position[0]'
+Slack : -0.526
+TNS   : -13.350
+
+------------------------------------------------------------

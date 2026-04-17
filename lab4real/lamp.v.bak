@@ -1,0 +1,5 @@
+module lamp(input sys_clk,input reset,output reg [2:0]out);
+wire clk;
+frequency_divider(.sys_clk(sys_clk),.clk_out(clk));
+eight_state_machine(clk,reset,out);
+endmodule

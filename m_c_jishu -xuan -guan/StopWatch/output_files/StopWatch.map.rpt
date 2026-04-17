@@ -1,0 +1,1520 @@
+Analysis & Synthesis report for StopWatch
+Wed Dec 03 14:38:12 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. User-Specified and Inferred Latches
+  9. General Register Statistics
+ 10. Inverted Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Source assignments for m_stopwatch:inst|bus_concat1_pack:inst2|bus_concat1:bus_concat1_inst
+ 13. Source assignments for main_controller:inst5|stopwatch_controller:inst1
+ 14. Source assignments for button_input:inst1|button_Debounce:u1
+ 15. Source assignments for button_input:inst1|button_Debounce:u2
+ 16. Source assignments for button_input:inst1|button_Debounce:u3
+ 17. Source assignments for button_input:inst1|button_Debounce:u4
+ 18. Source assignments for timer:inst9
+ 19. Source assignments for date:inst10
+ 20. Parameter Settings for User Entity Instance: f:inst13
+ 21. Parameter Settings for User Entity Instance: main_controller:inst5|state_machine:inst
+ 22. Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u1
+ 23. Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u2
+ 24. Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u3
+ 25. Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u4
+ 26. Elapsed Time Per Partition
+ 27. Analysis & Synthesis Messages
+ 28. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Dec 03 14:38:12 2025           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; StopWatch                                       ;
+; Top-level Entity Name              ; top                                             ;
+; Family                             ; Cyclone III                                     ;
+; Total logic elements               ; 924                                             ;
+;     Total combinational functions  ; 726                                             ;
+;     Dedicated logic registers      ; 571                                             ;
+; Total registers                    ; 571                                             ;
+; Total pins                         ; 22                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP3C55F484C8       ;                    ;
+; Top-level entity name                                                      ; top                ; StopWatch          ;
+; Family name                                                                ; Cyclone III        ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 18     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                   ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                         ; Library ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------+---------+
+; top.bdf                          ; yes             ; User Block Diagram/Schematic File  ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/top.bdf                  ;         ;
+; bus_concat1.qxp                  ; yes             ; User File                          ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/bus_concat1.qxp          ;         ;
+; button_Debounce.qxp              ; yes             ; User File                          ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/button_Debounce.qxp      ;         ;
+; bus_concat1_pack.v               ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/bus_concat1_pack.v       ;         ;
+; counter60_pack.v                 ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/counter60_pack.v         ;         ;
+; counter100_pack.v                ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/counter100_pack.v        ;         ;
+; timer.qxp                        ; yes             ; User File                          ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/timer.qxp                ;         ;
+; stopwatch_controller.qxp         ; yes             ; User File                          ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/stopwatch_controller.qxp ;         ;
+; date.qxp                         ; yes             ; User File                          ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/date.qxp                 ;         ;
+; button_input.v                   ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/button_input.v           ;         ;
+; main_controller.bdf              ; yes             ; User Block Diagram/Schematic File  ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/main_controller.bdf      ;         ;
+; dynamic_Digital_tube.bdf         ; yes             ; User Block Diagram/Schematic File  ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/dynamic_Digital_tube.bdf ;         ;
+; m_stopwatch.bdf                  ; yes             ; User Block Diagram/Schematic File  ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/m_stopwatch.bdf          ;         ;
+; bus_selector.v                   ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/bus_selector.v           ;         ;
+; BCD_to_7Seg.v                    ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/BCD_to_7Seg.v            ;         ;
+; dp_control.v                     ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/dp_control.v             ;         ;
+; mux8_1.v                         ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/mux8_1.v                 ;         ;
+; dynamic_scan.v                   ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/dynamic_scan.v           ;         ;
+; state_machine.v                  ; yes             ; User Verilog HDL File              ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/state_machine.v          ;         ;
+; f.v                              ; yes             ; Auto-Found Verilog HDL File        ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/f.v                      ;         ;
+; ram.v                            ; yes             ; Auto-Found Verilog HDL File        ; E:/24071009/m_c_jishu -xuan -guan/StopWatch/ram.v                    ;         ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 924            ;
+;                                             ;                ;
+; Total combinational functions               ; 726            ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 337            ;
+;     -- 3 input functions                    ; 103            ;
+;     -- <=2 input functions                  ; 286            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 508            ;
+;     -- arithmetic mode                      ; 218            ;
+;                                             ;                ;
+; Total registers                             ; 571            ;
+;     -- Dedicated logic registers            ; 571            ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 22             ;
+; Embedded Multiplier 9-bit elements          ; 0              ;
+; Maximum fan-out node                        ; clk50mhz~input ;
+; Maximum fan-out                             ; 502            ;
+; Total fan-out                               ; 4135           ;
+; Average fan-out                             ; 3.08           ;
++---------------------------------------------+----------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                   ;
++------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------+--------------+
+; Compilation Hierarchy Node         ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                   ; Library Name ;
++------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------+--------------+
+; |top                               ; 726 (1)           ; 571 (0)      ; 0           ; 0            ; 0       ; 0         ; 22   ; 0            ; |top                                                  ; work         ;
+;    |RAM:inst6|                     ; 179 (179)         ; 252 (252)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|RAM:inst6                                        ; work         ;
+;    |bus_selector:inst2|            ; 64 (64)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|bus_selector:inst2                               ; work         ;
+;    |button_input:inst1|            ; 140 (0)           ; 100 (0)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|button_input:inst1                               ; work         ;
+;       |button_Debounce:u1|         ; 35 (35)           ; 25 (25)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|button_input:inst1|button_Debounce:u1            ; work         ;
+;       |button_Debounce:u2|         ; 35 (35)           ; 25 (25)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|button_input:inst1|button_Debounce:u2            ; work         ;
+;       |button_Debounce:u3|         ; 35 (35)           ; 25 (25)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|button_input:inst1|button_Debounce:u3            ; work         ;
+;       |button_Debounce:u4|         ; 35 (35)           ; 25 (25)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|button_input:inst1|button_Debounce:u4            ; work         ;
+;    |date:inst10|                   ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|date:inst10                                      ; work         ;
+;    |dynamic_Digital_tube:inst12|   ; 47 (0)            ; 43 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|dynamic_Digital_tube:inst12                      ; work         ;
+;       |BCD_to_7Seg:inst8|          ; 14 (14)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|dynamic_Digital_tube:inst12|BCD_to_7Seg:inst8    ; work         ;
+;       |dp_control:inst6|           ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|dynamic_Digital_tube:inst12|dp_control:inst6     ; work         ;
+;       |dynamic_scan:inst3|         ; 8 (8)             ; 43 (43)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|dynamic_Digital_tube:inst12|dynamic_scan:inst3   ; work         ;
+;       |mux8_1:inst7|               ; 20 (20)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|dynamic_Digital_tube:inst12|mux8_1:inst7         ; work         ;
+;    |f:inst13|                      ; 175 (175)         ; 130 (130)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|f:inst13                                         ; work         ;
+;    |m_stopwatch:inst|              ; 52 (0)            ; 26 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|m_stopwatch:inst                                 ; work         ;
+;       |counter100_pack:inst1|      ; 18 (18)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|m_stopwatch:inst|counter100_pack:inst1           ; work         ;
+;       |counter60_pack:inst3|       ; 16 (16)           ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|m_stopwatch:inst|counter60_pack:inst3            ; work         ;
+;       |counter60_pack:inst|        ; 18 (18)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|m_stopwatch:inst|counter60_pack:inst             ; work         ;
+;    |main_controller:inst5|         ; 64 (0)            ; 20 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|main_controller:inst5                            ; work         ;
+;       |state_machine:inst|         ; 6 (6)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|main_controller:inst5|state_machine:inst         ; work         ;
+;       |stopwatch_controller:inst1| ; 58 (58)           ; 18 (18)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|main_controller:inst5|stopwatch_controller:inst1 ; work         ;
+;    |timer:inst9|                   ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|timer:inst9                                      ; work         ;
++------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------------------------------------------------------------+
+; User-Specified and Inferred Latches                                                                ;
++-----------------------------------------------------+---------------------+------------------------+
+; Latch Name                                          ; Latch Enable Signal ; Free of Timing Hazards ;
++-----------------------------------------------------+---------------------+------------------------+
+; dynamic_Digital_tube:inst12|dp_control:inst6|bit_en ; VCC                 ; yes                    ;
+; Number of user-specified and inferred latches = 1   ;                     ;                        ;
++-----------------------------------------------------+---------------------+------------------------+
+Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 571   ;
+; Number of registers using Synchronous Clear  ; 228   ;
+; Number of registers using Synchronous Load   ; 8     ;
+; Number of registers using Asynchronous Clear ; 120   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 386   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------+
+; Inverted Register Statistics                                            ;
++---------------------------------------------------------------+---------+
+; Inverted Register                                             ; Fan out ;
++---------------------------------------------------------------+---------+
+; main_controller:inst5|stopwatch_controller:inst1|first_recall ; 9       ;
+; Total number of inverted registers = 1                        ;         ;
++---------------------------------------------------------------+---------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------+
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |top|dynamic_Digital_tube:inst12|dynamic_scan:inst3|digit4[1]   ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |top|dynamic_Digital_tube:inst12|dynamic_scan:inst3|data_sel[0] ;
+; 3:1                ; 64 bits   ; 128 LEs       ; 64 LEs               ; 64 LEs                 ; Yes        ; |top|f:inst13|cout4[63]                                         ;
+; 3:1                ; 64 bits   ; 128 LEs       ; 64 LEs               ; 64 LEs                 ; Yes        ; |top|f:inst13|cout3[63]                                         ;
+; 8:1                ; 28 bits   ; 140 LEs       ; 140 LEs              ; 0 LEs                  ; Yes        ; |top|RAM:inst6|out[0]                                           ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|m_stopwatch:inst|counter60_pack:inst3|Q_L[3]               ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|m_stopwatch:inst|counter60_pack:inst|Q_L[2]                ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|m_stopwatch:inst|counter100_pack:inst1|Q_L[2]              ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem8[9]                                          ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem7[10]                                         ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem6[1]                                          ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem5[22]                                         ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem4[0]                                          ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem3[10]                                         ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem2[17]                                         ;
+; 4:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |top|RAM:inst6|mem1[25]                                         ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |top|m_stopwatch:inst|counter60_pack:inst3|Q_H[1]               ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |top|m_stopwatch:inst|counter60_pack:inst|Q_H[3]                ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |top|m_stopwatch:inst|counter100_pack:inst1|Q_H[3]              ;
+; 8:1                ; 4 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |top|dynamic_Digital_tube:inst12|mux8_1:inst7|Mux1              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for m_stopwatch:inst|bus_concat1_pack:inst2|bus_concat1:bus_concat1_inst                     ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for main_controller:inst5|stopwatch_controller:inst1                                         ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for button_input:inst1|button_Debounce:u1                                                    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for button_input:inst1|button_Debounce:u2                                                    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for button_input:inst1|button_Debounce:u3                                                    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for button_input:inst1|button_Debounce:u4                                                    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for timer:inst9                                                                              ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for date:inst10                                                                              ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; Assignment                                                                     ; Value              ; From ; To ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;    ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;    ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;    ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;    ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;    ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;    ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;    ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;    ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;    ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;    ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;    ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;    ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;    ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;    ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;    ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;    ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;    ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;    ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;    ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;    ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;    ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;    ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;    ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;    ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;    ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;    ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;    ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;    ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;    ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;    ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;    ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;    ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;    ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;    ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;    ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;    ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;    ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;    ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;    ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;    ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;    ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;    ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;    ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;    ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;    ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;    ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;    ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;    ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;    ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;    ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;    ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;    ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;    ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;    ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;    ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;    ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;    ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;    ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;    ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;    ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;    ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;    ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;    ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;    ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;    ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;    ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;    ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;    ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;    ;
+; ALLOW_ANY_RAM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_ROM_SIZE_FOR_RECOGNITION                                             ; OFF                ;      ;    ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;    ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;    ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;    ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;    ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;    ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;    ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;    ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;    ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;    ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;    ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;    ;
+; PCI_IO                                                                         ; OFF                ;      ;    ;
+; TURBO_BIT                                                                      ; ON                 ;      ;    ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;    ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;    ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIXII                                                ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_MAXII                                                    ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS_CYCLONE                                                  ; AUTO               ;      ;    ;
+; AUTO_PACKED_REGISTERS                                                          ; OFF                ;      ;    ;
+; AUTO_PACKED_REGISTERS_STRATIX                                                  ; AUTO               ;      ;    ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;    ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;    ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;    ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;    ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;    ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;    ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;    ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; OFF                ;      ;    ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;    ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;    ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;    ;
++--------------------------------------------------------------------------------+--------------------+------+----+
+
+
++-------------------------------------------------------+
+; Parameter Settings for User Entity Instance: f:inst13 ;
++----------------+----------+---------------------------+
+; Parameter Name ; Value    ; Type                      ;
++----------------+----------+---------------------------+
+; n1             ; 50000000 ; Signed Integer            ;
+; n2             ; 5000000  ; Signed Integer            ;
+; n3             ; 500000   ; Signed Integer            ;
+; n4             ; 50000    ; Signed Integer            ;
++----------------+----------+---------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: main_controller:inst5|state_machine:inst ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; S0             ; 00    ; Unsigned Binary                                              ;
+; S1             ; 01    ; Unsigned Binary                                              ;
+; S2             ; 10    ; Unsigned Binary                                              ;
+; S3             ; 11    ; Unsigned Binary                                              ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u1 ;
++----------------+--------------------------+----------------------------------------+
+; Parameter Name ; Value                    ; Type                                   ;
++----------------+--------------------------+----------------------------------------+
+; CNT_MAX        ; 000101101110001101100000 ; Unsigned Binary                        ;
++----------------+--------------------------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u2 ;
++----------------+--------------------------+----------------------------------------+
+; Parameter Name ; Value                    ; Type                                   ;
++----------------+--------------------------+----------------------------------------+
+; CNT_MAX        ; 000101101110001101100000 ; Unsigned Binary                        ;
++----------------+--------------------------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u3 ;
++----------------+--------------------------+----------------------------------------+
+; Parameter Name ; Value                    ; Type                                   ;
++----------------+--------------------------+----------------------------------------+
+; CNT_MAX        ; 000101101110001101100000 ; Unsigned Binary                        ;
++----------------+--------------------------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: button_input:inst1|button_Debounce:u4 ;
++----------------+--------------------------+----------------------------------------+
+; Parameter Name ; Value                    ; Type                                   ;
++----------------+--------------------------+----------------------------------------+
+; CNT_MAX        ; 000101101110001101100000 ; Unsigned Binary                        ;
++----------------+--------------------------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Wed Dec 03 14:38:11 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off StopWatch -c StopWatch
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file top.bdf
+    Info (12023): Found entity 1: top
+Info (12021): Found 1 design units, including 1 entities, in source file bus_concat1.qxp
+    Info (12023): Found entity 1: bus_concat1
+Info (12021): Found 1 design units, including 1 entities, in source file frequency_divider.qxp
+    Info (12023): Found entity 1: frequency_divider
+Info (12021): Found 1 design units, including 1 entities, in source file button_debounce.qxp
+    Info (12023): Found entity 1: button_Debounce
+Info (12021): Found 1 design units, including 1 entities, in source file bus_concat1_pack.v
+    Info (12023): Found entity 1: bus_concat1_pack
+Info (12021): Found 1 design units, including 1 entities, in source file counter60_pack.v
+    Info (12023): Found entity 1: counter60_pack
+Info (12021): Found 1 design units, including 1 entities, in source file counter100_pack.v
+    Info (12023): Found entity 1: counter100_pack
+Info (12021): Found 1 design units, including 1 entities, in source file timer.qxp
+    Info (12023): Found entity 1: timer
+Info (12021): Found 1 design units, including 1 entities, in source file stopwatch_controller.qxp
+    Info (12023): Found entity 1: stopwatch_controller
+Warning (12019): Can't analyze file -- file StopWatch.bdf is missing
+Info (12021): Found 1 design units, including 1 entities, in source file date.qxp
+    Info (12023): Found entity 1: date
+Warning (12019): Can't analyze file -- file button_Debounce_pack.v is missing
+Info (12021): Found 1 design units, including 1 entities, in source file button_input.v
+    Info (12023): Found entity 1: button_input
+Info (12021): Found 1 design units, including 1 entities, in source file main_controller.bdf
+    Info (12023): Found entity 1: main_controller
+Info (12021): Found 1 design units, including 1 entities, in source file dynamic_digital_tube.bdf
+    Info (12023): Found entity 1: dynamic_Digital_tube
+Info (12021): Found 1 design units, including 1 entities, in source file m_stopwatch.bdf
+    Info (12023): Found entity 1: m_stopwatch
+Info (12021): Found 1 design units, including 1 entities, in source file bus_selector.v
+    Info (12023): Found entity 1: bus_selector
+Info (12021): Found 1 design units, including 1 entities, in source file bcd_to_7seg.v
+    Info (12023): Found entity 1: BCD_to_7Seg
+Info (12021): Found 1 design units, including 1 entities, in source file dp_control.v
+    Info (12023): Found entity 1: dp_control
+Info (12021): Found 1 design units, including 1 entities, in source file mux8_1.v
+    Info (12023): Found entity 1: mux8_1
+Info (12021): Found 1 design units, including 1 entities, in source file dynamic_scan.v
+    Info (12023): Found entity 1: dynamic_scan
+Info (12021): Found 1 design units, including 1 entities, in source file state_machine.v
+    Info (12023): Found entity 1: state_machine
+Info (12127): Elaborating entity "top" for the top level hierarchy
+Info (12128): Elaborating entity "dynamic_Digital_tube" for hierarchy "dynamic_Digital_tube:inst12"
+Info (12128): Elaborating entity "BCD_to_7Seg" for hierarchy "dynamic_Digital_tube:inst12|BCD_to_7Seg:inst8"
+Info (12128): Elaborating entity "dp_control" for hierarchy "dynamic_Digital_tube:inst12|dp_control:inst6"
+Warning (10240): Verilog HDL Always Construct warning at dp_control.v(5): inferring latch(es) for variable "bit_dp", which holds its previous value in one or more paths through the always construct
+Warning (10240): Verilog HDL Always Construct warning at dp_control.v(5): inferring latch(es) for variable "bit_en", which holds its previous value in one or more paths through the always construct
+Info (10041): Inferred latch for "bit_dp" at dp_control.v(23)
+Info (10041): Inferred latch for "bit_en" at dp_control.v(23)
+Info (12128): Elaborating entity "dynamic_scan" for hierarchy "dynamic_Digital_tube:inst12|dynamic_scan:inst3"
+Info (12128): Elaborating entity "mux8_1" for hierarchy "dynamic_Digital_tube:inst12|mux8_1:inst7"
+Warning (10240): Verilog HDL Always Construct warning at mux8_1.v(8): inferring latch(es) for variable "out", which holds its previous value in one or more paths through the always construct
+Info (10041): Inferred latch for "out[0]" at mux8_1.v(8)
+Info (10041): Inferred latch for "out[1]" at mux8_1.v(8)
+Info (10041): Inferred latch for "out[2]" at mux8_1.v(8)
+Info (10041): Inferred latch for "out[3]" at mux8_1.v(8)
+Warning (12125): Using design file f.v, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: f
+Info (12128): Elaborating entity "f" for hierarchy "f:inst13"
+Info (12128): Elaborating entity "bus_selector" for hierarchy "bus_selector:inst2"
+Info (12128): Elaborating entity "m_stopwatch" for hierarchy "m_stopwatch:inst"
+Info (12128): Elaborating entity "bus_concat1_pack" for hierarchy "m_stopwatch:inst|bus_concat1_pack:inst2"
+Info (12128): Elaborating entity "bus_concat1" for hierarchy "m_stopwatch:inst|bus_concat1_pack:inst2|bus_concat1:bus_concat1_inst"
+Info (12128): Elaborating entity "counter60_pack" for hierarchy "m_stopwatch:inst|counter60_pack:inst3"
+Info (12128): Elaborating entity "counter100_pack" for hierarchy "m_stopwatch:inst|counter100_pack:inst1"
+Info (12128): Elaborating entity "main_controller" for hierarchy "main_controller:inst5"
+Info (12128): Elaborating entity "stopwatch_controller" for hierarchy "main_controller:inst5|stopwatch_controller:inst1"
+Info (12128): Elaborating entity "state_machine" for hierarchy "main_controller:inst5|state_machine:inst"
+Info (12128): Elaborating entity "button_input" for hierarchy "button_input:inst1"
+Info (12128): Elaborating entity "button_Debounce" for hierarchy "button_input:inst1|button_Debounce:u1"
+Warning (12125): Using design file ram.v, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: RAM
+Warning (10227): Verilog HDL Port Declaration warning at ram.v(7): data type declaration for "out" declares packed dimensions but the port declaration declaration does not
+Info (10499): HDL info at ram.v(6): see declaration for object "out"
+Info (12128): Elaborating entity "RAM" for hierarchy "RAM:inst6"
+Info (12128): Elaborating entity "timer" for hierarchy "timer:inst9"
+Info (12128): Elaborating entity "date" for hierarchy "date:inst10"
+Warning (14026): LATCH primitive "dynamic_Digital_tube:inst12|mux8_1:inst7|out[1]" is permanently enabled
+Warning (14026): LATCH primitive "dynamic_Digital_tube:inst12|mux8_1:inst7|out[2]" is permanently enabled
+Warning (14026): LATCH primitive "dynamic_Digital_tube:inst12|mux8_1:inst7|out[3]" is permanently enabled
+Warning (14026): LATCH primitive "dynamic_Digital_tube:inst12|mux8_1:inst7|out[0]" is permanently enabled
+Warning (12240): Synthesis found one or more imported partitions that will be treated as black boxes for timing analysis during synthesis
+Warning (14026): LATCH primitive "dynamic_Digital_tube:inst12|dp_control:inst6|bit_dp" is permanently enabled
+Info (286031): Timing-Driven Synthesis is running on partition "Top"
+Info (144001): Generated suppressed messages file E:/24071009/m_c_jishu -xuan -guan/StopWatch/output_files/StopWatch.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 978 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 6 input pins
+    Info (21059): Implemented 16 output pins
+    Info (21061): Implemented 956 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 15 warnings
+    Info: Peak virtual memory: 4607 megabytes
+    Info: Processing ended: Wed Dec 03 14:38:12 2025
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:02
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in E:/24071009/m_c_jishu -xuan -guan/StopWatch/output_files/StopWatch.map.smsg.
+
+

@@ -1,0 +1,5 @@
+module decoder_3to8 (
+    input  [2:0] sw,      // 三位开关输入
+    input        en,      // 使能信号（高电平有效）
+    output [7:0] led      // 八位LED输出（低电平有效）
+);

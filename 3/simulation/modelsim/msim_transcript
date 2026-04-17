@@ -1,0 +1,461 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do frequency_divider_run_msim_rtl_verilog.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vlog -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 {D:/shuziluoji/pre/3/counter_74LS163.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module counter_74LS163
+# 
+# Top level modules:
+# 	counter_74LS163
+# vlog -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 {D:/shuziluoji/pre/3/seg_7.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module seg_7
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(13): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(16): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(17): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(18): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(19): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(20): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(21): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(22): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(23): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(24): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(25): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# ** Warning: D:/shuziluoji/pre/3/seg_7.v(26): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# 
+# Top level modules:
+# 	seg_7
+# vlog -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 {D:/shuziluoji/pre/3/top.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+# vlog -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 {D:/shuziluoji/pre/3/frequency_divider.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module frequency_divider
+# 
+# Top level modules:
+# 	frequency_divider
+# vlog -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 {D:/shuziluoji/pre/3/top_frequency_divider.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top_frequency_divider
+# 
+# Top level modules:
+# 	top_frequency_divider
+# 
+# vlog -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 {D:/shuziluoji/pre/3/tb_top_frequency_divider.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_top_frequency_divider
+# 
+# Top level modules:
+# 	tb_top_frequency_divider
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs="+acc"  tb_top_frequency_divider
+# vsim -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs=\"+acc\" -t 1ps tb_top_frequency_divider 
+# Loading work.tb_top_frequency_divider
+# Loading work.top_frequency_divider
+# Loading work.frequency_divider
+# Loading work.top
+# Loading work.counter_74LS163
+# Loading work.seg_7
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# === 开始仿真 ===
+# 时间: 0ns - 初始化完成
+# === 阶段1：系统复位测试 (0-500ns) ===
+# === 阶段2：正常计数测试 (500-5000ns) ===
+# 时间:               530000 ns - 1KHz LED 上升沿
+# 时间:               590000 ns - 100Hz LED 上升沿
+# 时间:               610000 ns - 1KHz LED 上升沿
+# 时间:               690000 ns - 1KHz LED 上升沿
+# 时间:               770000 ns - 1KHz LED 上升沿
+# 时间:               790000 ns - 100Hz LED 上升沿
+# 时间:               850000 ns - 1KHz LED 上升沿
+# 时间:               930000 ns - 1KHz LED 上升沿
+# 时间:               990000 ns - 100Hz LED 上升沿
+# 时间:              1010000 ns - 1KHz LED 上升沿
+# 时间:              1090000 ns - 1KHz LED 上升沿
+# 时间:              1170000 ns - 1KHz LED 上升沿
+# 时间:              1190000 ns - 100Hz LED 上升沿
+# 时间:              1250000 ns - 1KHz LED 上升沿
+# 时间:              1330000 ns - 1KHz LED 上升沿
+# 时间:              1390000 ns - 100Hz LED 上升沿
+# 时间:              1410000 ns - 1KHz LED 上升沿
+# 时间:              1490000 ns - 1KHz LED 上升沿
+# 时间:              1490000 ns - 10Hz LED 上升沿
+# 时间:              1570000 ns - 1KHz LED 上升沿
+# 时间:              1590000 ns - 100Hz LED 上升沿
+# 时间:              1650000 ns - 1KHz LED 上升沿
+# 时间:              1730000 ns - 1KHz LED 上升沿
+# 时间:              1790000 ns - 100Hz LED 上升沿
+# 时间:              1810000 ns - 1KHz LED 上升沿
+# 时间:              1890000 ns - 1KHz LED 上升沿
+# 时间:              1970000 ns - 1KHz LED 上升沿
+# 时间:              1990000 ns - 100Hz LED 上升沿
+# 时间:              2050000 ns - 1KHz LED 上升沿
+# 时间:              2130000 ns - 1KHz LED 上升沿
+# 时间:              2190000 ns - 100Hz LED 上升沿
+# 时间:              2210000 ns - 1KHz LED 上升沿
+# 时间:              2290000 ns - 1KHz LED 上升沿
+# 时间:              2370000 ns - 1KHz LED 上升沿
+# 时间:              2390000 ns - 100Hz LED 上升沿
+# 时间:              2450000 ns - 1KHz LED 上升沿
+# 时间:              2530000 ns - 1KHz LED 上升沿
+# 时间:              2590000 ns - 100Hz LED 上升沿
+# 时间:              2610000 ns - 1KHz LED 上升沿
+# 时间:              2690000 ns - 1KHz LED 上升沿
+# 时间:              2770000 ns - 1KHz LED 上升沿
+# 时间:              2790000 ns - 100Hz LED 上升沿
+# 时间:              2850000 ns - 1KHz LED 上升沿
+# 时间:              2930000 ns - 1KHz LED 上升沿
+# 时间:              2990000 ns - 100Hz LED 上升沿
+# 时间:              3010000 ns - 1KHz LED 上升沿
+# 时间:              3090000 ns - 1KHz LED 上升沿
+# 时间:              3170000 ns - 1KHz LED 上升沿
+# 时间:              3190000 ns - 100Hz LED 上升沿
+# 时间:              3250000 ns - 1KHz LED 上升沿
+# 时间:              3330000 ns - 1KHz LED 上升沿
+# 时间:              3390000 ns - 100Hz LED 上升沿
+# 时间:              3410000 ns - 1KHz LED 上升沿
+# 时间:              3490000 ns - 1KHz LED 上升沿
+# 时间:              3490000 ns - 10Hz LED 上升沿
+# 时间:              3570000 ns - 1KHz LED 上升沿
+# 时间:              3590000 ns - 100Hz LED 上升沿
+# 时间:              3650000 ns - 1KHz LED 上升沿
+# 时间:              3730000 ns - 1KHz LED 上升沿
+# 时间:              3790000 ns - 100Hz LED 上升沿
+# 时间:              3810000 ns - 1KHz LED 上升沿
+# 时间:              3890000 ns - 1KHz LED 上升沿
+# 时间:              3970000 ns - 1KHz LED 上升沿
+# 时间:              3990000 ns - 100Hz LED 上升沿
+# 时间:              4050000 ns - 1KHz LED 上升沿
+# 时间:              4130000 ns - 1KHz LED 上升沿
+# 时间:              4190000 ns - 100Hz LED 上升沿
+# 时间:              4210000 ns - 1KHz LED 上升沿
+# 时间:              4290000 ns - 1KHz LED 上升沿
+# 时间:              4370000 ns - 1KHz LED 上升沿
+# 时间:              4390000 ns - 100Hz LED 上升沿
+# 时间:              4450000 ns - 1KHz LED 上升沿
+# 时间:              4530000 ns - 1KHz LED 上升沿
+# 时间:              4590000 ns - 100Hz LED 上升沿
+# 时间:              4610000 ns - 1KHz LED 上升沿
+# 时间:              4690000 ns - 1KHz LED 上升沿
+# 时间:              4770000 ns - 1KHz LED 上升沿
+# 时间:              4790000 ns - 100Hz LED 上升沿
+# 时间:              4850000 ns - 1KHz LED 上升沿
+# 时间:              4930000 ns - 1KHz LED 上升沿
+# 时间:              4990000 ns - 100Hz LED 上升沿
+# === 阶段3：同步置数测试 (5000-7000ns) ===
+# 时间:              5010000 ns - 1KHz LED 上升沿
+# 时间:              5090000 ns - 1KHz LED 上升沿
+# 时间:              5170000 ns - 1KHz LED 上升沿
+# 时间:              5190000 ns - 100Hz LED 上升沿
+# 时间:              5250000 ns - 1KHz LED 上升沿
+# 时间:              5330000 ns - 1KHz LED 上升沿
+# 时间:              5390000 ns - 100Hz LED 上升沿
+# 时间:              5410000 ns - 1KHz LED 上升沿
+# 时间:              5490000 ns - 1KHz LED 上升沿
+# 时间:              5490000 ns - 10Hz LED 上升沿
+# 时间:              5570000 ns - 1KHz LED 上升沿
+# 时间:              5590000 ns - 100Hz LED 上升沿
+# 时间:              5650000 ns - 1KHz LED 上升沿
+# 时间:              5730000 ns - 1KHz LED 上升沿
+# 时间:              5790000 ns - 100Hz LED 上升沿
+# 时间:              5810000 ns - 1KHz LED 上升沿
+# 时间:              5890000 ns - 1KHz LED 上升沿
+# 时间:              5970000 ns - 1KHz LED 上升沿
+# 时间:              5990000 ns - 100Hz LED 上升沿
+# 时间:              6050000 ns - 1KHz LED 上升沿
+# 时间:              6130000 ns - 1KHz LED 上升沿
+# 时间:              6190000 ns - 100Hz LED 上升沿
+# 时间:              6210000 ns - 1KHz LED 上升沿
+# 时间:              6290000 ns - 1KHz LED 上升沿
+# 时间:              6370000 ns - 1KHz LED 上升沿
+# 时间:              6390000 ns - 100Hz LED 上升沿
+# 时间:              6450000 ns - 1KHz LED 上升沿
+# 时间:              6530000 ns - 1KHz LED 上升沿
+# 时间:              6590000 ns - 100Hz LED 上升沿
+# 时间:              6610000 ns - 1KHz LED 上升沿
+# 时间:              6690000 ns - 1KHz LED 上升沿
+# 时间:              6770000 ns - 1KHz LED 上升沿
+# 时间:              6790000 ns - 100Hz LED 上升沿
+# 时间:              6850000 ns - 1KHz LED 上升沿
+# 时间:              6930000 ns - 1KHz LED 上升沿
+# 时间:              6990000 ns - 100Hz LED 上升沿
+# === 阶段4：置数后计数测试 (7000-12000ns) ===
+# 时间:              7010000 ns - 1KHz LED 上升沿
+# 时间:              7090000 ns - 1KHz LED 上升沿
+# 时间:              7170000 ns - 1KHz LED 上升沿
+# 时间:              7190000 ns - 100Hz LED 上升沿
+# 时间:              7250000 ns - 1KHz LED 上升沿
+# 时间:              7330000 ns - 1KHz LED 上升沿
+# 时间:              7390000 ns - 100Hz LED 上升沿
+# 时间:              7410000 ns - 1KHz LED 上升沿
+# 时间:              7490000 ns - 1KHz LED 上升沿
+# 时间:              7490000 ns - 10Hz LED 上升沿
+# 时间:              7570000 ns - 1KHz LED 上升沿
+# 时间:              7590000 ns - 100Hz LED 上升沿
+# 时间:              7650000 ns - 1KHz LED 上升沿
+# 时间:              7730000 ns - 1KHz LED 上升沿
+# 时间:              7790000 ns - 100Hz LED 上升沿
+# 时间:              7810000 ns - 1KHz LED 上升沿
+# 时间:              7890000 ns - 1KHz LED 上升沿
+# 时间:              7970000 ns - 1KHz LED 上升沿
+# 时间:              7990000 ns - 100Hz LED 上升沿
+# 时间:              8050000 ns - 1KHz LED 上升沿
+# 时间:              8130000 ns - 1KHz LED 上升沿
+# 时间:              8190000 ns - 100Hz LED 上升沿
+# 时间:              8210000 ns - 1KHz LED 上升沿
+# 时间:              8290000 ns - 1KHz LED 上升沿
+# 时间:              8370000 ns - 1KHz LED 上升沿
+# 时间:              8390000 ns - 100Hz LED 上升沿
+# 时间:              8450000 ns - 1KHz LED 上升沿
+# 时间:              8530000 ns - 1KHz LED 上升沿
+# 时间:              8590000 ns - 100Hz LED 上升沿
+# 时间:              8610000 ns - 1KHz LED 上升沿
+# 时间:              8690000 ns - 1KHz LED 上升沿
+# 时间:              8770000 ns - 1KHz LED 上升沿
+# 时间:              8790000 ns - 100Hz LED 上升沿
+# 时间:              8850000 ns - 1KHz LED 上升沿
+# 时间:              8930000 ns - 1KHz LED 上升沿
+# 时间:              8990000 ns - 100Hz LED 上升沿
+# 时间:              9010000 ns - 1KHz LED 上升沿
+# 时间:              9090000 ns - 1KHz LED 上升沿
+# 时间:              9170000 ns - 1KHz LED 上升沿
+# 时间:              9190000 ns - 100Hz LED 上升沿
+# 时间:              9250000 ns - 1KHz LED 上升沿
+# 时间:              9330000 ns - 1KHz LED 上升沿
+# 时间:              9390000 ns - 100Hz LED 上升沿
+# 时间:              9410000 ns - 1KHz LED 上升沿
+# 时间:              9490000 ns - 1KHz LED 上升沿
+# 时间:              9490000 ns - 10Hz LED 上升沿
+# 时间:              9570000 ns - 1KHz LED 上升沿
+# 时间:              9590000 ns - 100Hz LED 上升沿
+# 时间:              9650000 ns - 1KHz LED 上升沿
+# 时间:              9730000 ns - 1KHz LED 上升沿
+# 时间:              9790000 ns - 100Hz LED 上升沿
+# 时间:              9810000 ns - 1KHz LED 上升沿
+# 时间:              9890000 ns - 1KHz LED 上升沿
+# 时间:              9970000 ns - 1KHz LED 上升沿
+# 时间:              9990000 ns - 100Hz LED 上升沿
+# 时间:             10050000 ns - 1KHz LED 上升沿
+# 时间:             10130000 ns - 1KHz LED 上升沿
+# 时间:             10190000 ns - 100Hz LED 上升沿
+# 时间:             10210000 ns - 1KHz LED 上升沿
+# 时间:             10290000 ns - 1KHz LED 上升沿
+# 时间:             10370000 ns - 1KHz LED 上升沿
+# 时间:             10390000 ns - 100Hz LED 上升沿
+# 时间:             10450000 ns - 1KHz LED 上升沿
+# 时间:             10490000 ns - 1Hz时钟上升沿，计数器值:  z
+# 时间:             10530000 ns - 1KHz LED 上升沿
+# 时间:             10590000 ns - 100Hz LED 上升沿
+# 时间:             10610000 ns - 1KHz LED 上升沿
+# 时间:             10690000 ns - 1KHz LED 上升沿
+# 时间:             10770000 ns - 1KHz LED 上升沿
+# 时间:             10790000 ns - 100Hz LED 上升沿
+# 时间:             10850000 ns - 1KHz LED 上升沿
+# 时间:             10930000 ns - 1KHz LED 上升沿
+# 时间:             10990000 ns - 100Hz LED 上升沿
+# 时间:             11010000 ns - 1KHz LED 上升沿
+# 时间:             11090000 ns - 1KHz LED 上升沿
+# 时间:             11170000 ns - 1KHz LED 上升沿
+# 时间:             11190000 ns - 100Hz LED 上升沿
+# 时间:             11250000 ns - 1KHz LED 上升沿
+# 时间:             11330000 ns - 1KHz LED 上升沿
+# 时间:             11390000 ns - 100Hz LED 上升沿
+# 时间:             11410000 ns - 1KHz LED 上升沿
+# 时间:             11490000 ns - 1KHz LED 上升沿
+# 时间:             11490000 ns - 10Hz LED 上升沿
+# 时间:             11570000 ns - 1KHz LED 上升沿
+# 时间:             11590000 ns - 100Hz LED 上升沿
+# 时间:             11650000 ns - 1KHz LED 上升沿
+# 时间:             11730000 ns - 1KHz LED 上升沿
+# 时间:             11790000 ns - 100Hz LED 上升沿
+# 时间:             11810000 ns - 1KHz LED 上升沿
+# 时间:             11890000 ns - 1KHz LED 上升沿
+# 时间:             11970000 ns - 1KHz LED 上升沿
+# 时间:             11990000 ns - 100Hz LED 上升沿
+# === 阶段5：同步清零测试 (12000-14000ns) ===
+# 时间:             12050000 ns - 1KHz LED 上升沿
+# 时间:             12130000 ns - 1KHz LED 上升沿
+# 时间:             12190000 ns - 100Hz LED 上升沿
+# 时间:             12210000 ns - 1KHz LED 上升沿
+# 时间:             12290000 ns - 1KHz LED 上升沿
+# 时间:             12370000 ns - 1KHz LED 上升沿
+# 时间:             12390000 ns - 100Hz LED 上升沿
+# 时间:             12450000 ns - 1KHz LED 上升沿
+# 时间:             12530000 ns - 1KHz LED 上升沿
+# 时间:             12590000 ns - 100Hz LED 上升沿
+# 时间:             12610000 ns - 1KHz LED 上升沿
+# 时间:             12690000 ns - 1KHz LED 上升沿
+# 时间:             12770000 ns - 1KHz LED 上升沿
+# 时间:             12790000 ns - 100Hz LED 上升沿
+# 时间:             12850000 ns - 1KHz LED 上升沿
+# 时间:             12930000 ns - 1KHz LED 上升沿
+# 时间:             12990000 ns - 100Hz LED 上升沿
+# 时间:             13010000 ns - 1KHz LED 上升沿
+# 时间:             13090000 ns - 1KHz LED 上升沿
+# 时间:             13170000 ns - 1KHz LED 上升沿
+# 时间:             13190000 ns - 100Hz LED 上升沿
+# 时间:             13250000 ns - 1KHz LED 上升沿
+# 时间:             13330000 ns - 1KHz LED 上升沿
+# 时间:             13390000 ns - 100Hz LED 上升沿
+# 时间:             13410000 ns - 1KHz LED 上升沿
+# 时间:             13490000 ns - 1KHz LED 上升沿
+# 时间:             13490000 ns - 10Hz LED 上升沿
+# 时间:             13570000 ns - 1KHz LED 上升沿
+# 时间:             13590000 ns - 100Hz LED 上升沿
+# 时间:             13650000 ns - 1KHz LED 上升沿
+# 时间:             13730000 ns - 1KHz LED 上升沿
+# 时间:             13790000 ns - 100Hz LED 上升沿
+# 时间:             13810000 ns - 1KHz LED 上升沿
+# 时间:             13890000 ns - 1KHz LED 上升沿
+# 时间:             13970000 ns - 1KHz LED 上升沿
+# 时间:             13990000 ns - 100Hz LED 上升沿
+# === 阶段6：计数禁用测试 (14000-16000ns) ===
+# 时间:             14050000 ns - 1KHz LED 上升沿
+# 时间:             14130000 ns - 1KHz LED 上升沿
+# 时间:             14190000 ns - 100Hz LED 上升沿
+# 时间:             14210000 ns - 1KHz LED 上升沿
+# 时间:             14290000 ns - 1KHz LED 上升沿
+# 时间:             14370000 ns - 1KHz LED 上升沿
+# 时间:             14390000 ns - 100Hz LED 上升沿
+# 时间:             14450000 ns - 1KHz LED 上升沿
+# 时间:             14530000 ns - 1KHz LED 上升沿
+# 时间:             14590000 ns - 100Hz LED 上升沿
+# 时间:             14610000 ns - 1KHz LED 上升沿
+# 时间:             14690000 ns - 1KHz LED 上升沿
+# 时间:             14770000 ns - 1KHz LED 上升沿
+# 时间:             14790000 ns - 100Hz LED 上升沿
+# 时间:             14850000 ns - 1KHz LED 上升沿
+# 时间:             14930000 ns - 1KHz LED 上升沿
+# 时间:             14990000 ns - 100Hz LED 上升沿
+# 时间:             15010000 ns - 1KHz LED 上升沿
+# 时间:             15090000 ns - 1KHz LED 上升沿
+# 时间:             15170000 ns - 1KHz LED 上升沿
+# 时间:             15190000 ns - 100Hz LED 上升沿
+# 时间:             15250000 ns - 1KHz LED 上升沿
+# 时间:             15330000 ns - 1KHz LED 上升沿
+# 时间:             15390000 ns - 100Hz LED 上升沿
+# 时间:             15410000 ns - 1KHz LED 上升沿
+# 时间:             15490000 ns - 1KHz LED 上升沿
+# 时间:             15490000 ns - 10Hz LED 上升沿
+# 时间:             15570000 ns - 1KHz LED 上升沿
+# 时间:             15590000 ns - 100Hz LED 上升沿
+# 时间:             15650000 ns - 1KHz LED 上升沿
+# 时间:             15730000 ns - 1KHz LED 上升沿
+# 时间:             15790000 ns - 100Hz LED 上升沿
+# 时间:             15810000 ns - 1KHz LED 上升沿
+# 时间:             15890000 ns - 1KHz LED 上升沿
+# 时间:             15970000 ns - 1KHz LED 上升沿
+# 时间:             15990000 ns - 100Hz LED 上升沿
+# === 阶段7：重新使能计数测试 (16000-20000ns) ===
+# 时间:             16050000 ns - 1KHz LED 上升沿
+# 时间:             16130000 ns - 1KHz LED 上升沿
+# 时间:             16190000 ns - 100Hz LED 上升沿
+# 时间:             16210000 ns - 1KHz LED 上升沿
+# 时间:             16290000 ns - 1KHz LED 上升沿
+# 时间:             16370000 ns - 1KHz LED 上升沿
+# 时间:             16390000 ns - 100Hz LED 上升沿
+# 时间:             16450000 ns - 1KHz LED 上升沿
+# 时间:             16530000 ns - 1KHz LED 上升沿
+# 时间:             16590000 ns - 100Hz LED 上升沿
+# 时间:             16610000 ns - 1KHz LED 上升沿
+# 时间:             16690000 ns - 1KHz LED 上升沿
+# 时间:             16770000 ns - 1KHz LED 上升沿
+# 时间:             16790000 ns - 100Hz LED 上升沿
+# 时间:             16850000 ns - 1KHz LED 上升沿
+# 时间:             16930000 ns - 1KHz LED 上升沿
+# 时间:             16990000 ns - 100Hz LED 上升沿
+# 时间:             17010000 ns - 1KHz LED 上升沿
+# 时间:             17090000 ns - 1KHz LED 上升沿
+# 时间:             17170000 ns - 1KHz LED 上升沿
+# 时间:             17190000 ns - 100Hz LED 上升沿
+# 时间:             17250000 ns - 1KHz LED 上升沿
+# 时间:             17330000 ns - 1KHz LED 上升沿
+# 时间:             17390000 ns - 100Hz LED 上升沿
+# 时间:             17410000 ns - 1KHz LED 上升沿
+# 时间:             17490000 ns - 1KHz LED 上升沿
+# 时间:             17490000 ns - 10Hz LED 上升沿
+# 时间:             17570000 ns - 1KHz LED 上升沿
+# 时间:             17590000 ns - 100Hz LED 上升沿
+# 时间:             17650000 ns - 1KHz LED 上升沿
+# 时间:             17730000 ns - 1KHz LED 上升沿
+# 时间:             17790000 ns - 100Hz LED 上升沿
+# 时间:             17810000 ns - 1KHz LED 上升沿
+# 时间:             17890000 ns - 1KHz LED 上升沿
+# 时间:             17970000 ns - 1KHz LED 上升沿
+# 时间:             17990000 ns - 100Hz LED 上升沿
+# 时间:             18050000 ns - 1KHz LED 上升沿
+# 时间:             18130000 ns - 1KHz LED 上升沿
+# 时间:             18190000 ns - 100Hz LED 上升沿
+# 时间:             18210000 ns - 1KHz LED 上升沿
+# 时间:             18290000 ns - 1KHz LED 上升沿
+# 时间:             18370000 ns - 1KHz LED 上升沿
+# 时间:             18390000 ns - 100Hz LED 上升沿
+# 时间:             18450000 ns - 1KHz LED 上升沿
+# 时间:             18530000 ns - 1KHz LED 上升沿
+# 时间:             18590000 ns - 100Hz LED 上升沿
+# 时间:             18610000 ns - 1KHz LED 上升沿
+# 时间:             18690000 ns - 1KHz LED 上升沿
+# 时间:             18770000 ns - 1KHz LED 上升沿
+# 时间:             18790000 ns - 100Hz LED 上升沿
+# 时间:             18850000 ns - 1KHz LED 上升沿
+# 时间:             18930000 ns - 1KHz LED 上升沿
+# 时间:             18990000 ns - 100Hz LED 上升沿
+# 时间:             19010000 ns - 1KHz LED 上升沿
+# 时间:             19090000 ns - 1KHz LED 上升沿
+# 时间:             19170000 ns - 1KHz LED 上升沿
+# 时间:             19190000 ns - 100Hz LED 上升沿
+# 时间:             19250000 ns - 1KHz LED 上升沿
+# 时间:             19330000 ns - 1KHz LED 上升沿
+# 时间:             19390000 ns - 100Hz LED 上升沿
+# 时间:             19410000 ns - 1KHz LED 上升沿
+# 时间:             19490000 ns - 1KHz LED 上升沿
+# 时间:             19490000 ns - 10Hz LED 上升沿
+# 时间:             19570000 ns - 1KHz LED 上升沿
+# 时间:             19590000 ns - 100Hz LED 上升沿
+# 时间:             19650000 ns - 1KHz LED 上升沿
+# 时间:             19730000 ns - 1KHz LED 上升沿
+# 时间:             19790000 ns - 100Hz LED 上升沿
+# 时间:             19810000 ns - 1KHz LED 上升沿
+# 时间:             19890000 ns - 1KHz LED 上升沿
+# 时间:             19970000 ns - 1KHz LED 上升沿
+# 时间:             19990000 ns - 100Hz LED 上升沿
+# === 仿真完成 ===
+# 计数器最终值: zzzz
+# LED状态 - 10Hz: 1, 100Hz: 1, 1KHz: 1
+# ** Note: $finish    : D:/shuziluoji/pre/3/tb_top_frequency_divider.v(106)
+#    Time: 20 us  Iteration: 0  Instance: /tb_top_frequency_divider
+# 1
+# Break in Module tb_top_frequency_divider at D:/shuziluoji/pre/3/tb_top_frequency_divider.v line 106
+# Simulation Breakpoint: 1
+# Break in Module tb_top_frequency_divider at D:/shuziluoji/pre/3/tb_top_frequency_divider.v line 106
+# MACRO ./frequency_divider_run_msim_rtl_verilog.do PAUSED at line 21

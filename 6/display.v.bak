@@ -1,0 +1,128 @@
+module display(
+    input wire clk,          // 扫描时钟（1kHz）
+    input wire rst_n,        // 复位
+    input wire switch_pulse, // 切换脉冲
+    output reg [15:0] row,   // 16行（低电平有效）
+    output reg [3:0] col     // 4位列编码
+);
+
+// 参数定义
+parameter NUM_CHARS = 3;     // 要显示的汉字数量
+
+// 汉字数据存储器
+reg [15:0] char_data [0:NUM_CHARS-1][0:15];
+
+// 当前显示状态
+reg [1:0] char_index;       // 当前显示的汉字索引（0-2）
+reg [3:0] col_index;        // 当前列索引（0-15）
+reg pulse_reg;              // 脉冲寄存器
+
+// 初始化3个汉字的列数据
+initial begin
+    // 汉字1 - 第一个汉字
+    char_data[0][4'b0000] = 16'b0000000000000000;  // 列01
+    char_data[0][4'b0001] = 16'b0000000000000000;  // 列02
+    char_data[0][4'b0010] = 16'b0100011111111111;  // 列03
+    char_data[0][4'b0011] = 16'b0010010010010000;  // 列04
+    char_data[0][4'b0100] = 16'b0001010010010000;  // 列05
+    char_data[0][4'b0101] = 16'b0000010010010000;  // 列06
+    char_data[0][4'b0110] = 16'b0000010010010000;  // 列07
+    char_data[0][4'b0111] = 16'b1111110010010000;  // 列08
+    char_data[0][4'b1000] = 16'b0000010010010000;  // 列09
+    char_data[0][4'b1001] = 16'b0000010010010000;  // 列10
+    char_data[0][4'b1010] = 16'b0001010010010010;  // 列11
+    char_data[0][4'b1011] = 16'b0010010010010001;  // 列12
+    char_data[0][4'b1100] = 16'b0100011111111110;  // 列13
+    char_data[0][4'b1101] = 16'b0000000000000000;  // 列14
+    char_data[0][4'b1110] = 16'b0000000000000000;  // 列15
+    char_data[0][4'b1111] = 16'b0000000000000000;  // 列16
+    
+    // 汉字2 - 第二个汉字
+    char_data[1][4'b0000] = 16'b0000000000000000;  // 列01
+    char_data[1][4'b0001] = 16'b1000000000000000;  // 列02
+    char_data[1][4'b0010] = 16'b1000100001000000;  // 列03
+    char_data[1][4'b0011] = 16'b1000100001000000;  // 列04
+    char_data[1][4'b0100] = 16'b1000100001000000;  // 列05
+    char_data[1][4'b0101] = 16'b1000100001000000;  // 列06
+    char_data[1][4'b0110] = 16'b1000100001000000;  // 列07
+    char_data[1][4'b0111] = 16'b1000011111010000;  // 列08
+    char_data[1][4'b1000] = 16'b1000000000000000;  // 列09
+    char_data[1][4'b1001] = 16'b1000000000000000;  // 列10
+    char_data[1][4'b1010] = 16'b1000000000000000;  // 列11
+    char_data[1][4'b1011] = 16'b0111111111111110;  // 列12
+    char_data[1][4'b1100] = 16'b1000000000000001;  // 列13
+    char_data[1][4'b1101] = 16'b1000000000000010;  // 列14
+    char_data[1][4'b1110] = 16'b1000000000000000;  // 列15
+    char_data[1][4'b1111] = 16'b0000000000000000;  // 列16
+    
+    // 汉字3 - 第三个汉字
+    char_data[2][4'b0000] = 16'b0000100000000000;  // 列01
+    char_data[2][4'b0001] = 16'b0011000000000000;  // 列02
+    char_data[2][4'b0010] = 16'b0010010000000000;  // 列03
+    char_data[2][4'b0011] = 16'b0010010000000000;  // 列04
+    char_data[2][4'b0100] = 16'b0010010000000000;  // 列05
+    char_data[2][4'b0101] = 16'b0010010000000010;  // 列06
+    char_data[2][4'b0110] = 16'b1001000111111101;  // 列07
+    char_data[2][4'b0111] = 16'b0110000100000000;  // 列08
+    char_data[2][4'b1000] = 16'b0010010000000000;  // 列09
+    char_data[2][4'b1001] = 16'b0010010000000000;  // 列10
+    char_data[2][4'b1010] = 16'b0010010000000000;  // 列11
+    char_data[2][4'b1011] = 16'b0010010000000000;  // 列12
+    char_data[2][4'b1100] = 16'b0010010000000000;  // 列13
+    char_data[2][4'b1101] = 16'b0010010000000000;  // 列14
+    char_data[2][4'b1110] = 16'b0011100000000000;  // 列15
+    char_data[2][4'b1111] = 16'b0010000000000000;  // 列16
+    
+    // 初始化状态
+    char_index = 2'b00;
+    col_index = 4'b0000;
+    pulse_reg = 1'b0;
+end
+
+// 检测切换脉冲边沿
+reg pulse_dly;
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        pulse_reg <= 1'b0;
+        pulse_dly <= 1'b0;
+    end else begin
+        pulse_dly <= switch_pulse;
+        // 检测上升沿
+        pulse_reg <= switch_pulse && !pulse_dly;
+    end
+end
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        col_index <= 4'b0000;
+        char_index <= 2'b00;
+        row <= 16'hFFFF;     // 所有行关闭
+        col <= 4'b0000;      // 列复位
+    end
+    else begin
+        // 检测切换脉冲，切换汉字
+        if (pulse_reg) begin
+            // 循环切换汉字索引
+            if (char_index < NUM_CHARS-1) begin
+                char_index <= char_index + 2'b01;
+            end
+            else begin
+                char_index <= 2'b00;  // 回到第一个汉字
+            end
+        end
+        
+        // 根据当前汉字索引和列索引输出数据
+        row <= char_data[char_index][col_index];
+        col <= col_index;
+        
+        // 更新列索引
+        if (col_index < 4'b1111) begin
+            col_index <= col_index + 4'b0001;
+        end
+        else begin
+            col_index <= 4'b0000;  // 回到第1列
+        end
+    end
+end
+
+endmodule

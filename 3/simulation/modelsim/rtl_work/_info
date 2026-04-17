@@ -1,0 +1,126 @@
+m255
+K3
+13
+cModel Technology
+Z0 dD:\shuziluoji\pre\3\simulation\modelsim
+vcounter_74LS163
+I2::^Fi4XboA<J=]`RKA?R1
+VXHCjf7hPe1:T8Lb28JdAD1
+Z1 dD:\shuziluoji\pre\3\simulation\modelsim
+w1763184062
+8D:/shuziluoji/pre/3/counter_74LS163.v
+FD:/shuziluoji/pre/3/counter_74LS163.v
+L0 1
+Z2 OV;L;10.1d;51
+r1
+31
+Z3 o-vlog01compat -work work -O0
+ncounter_74@l@s163
+Z4 !s92 -vlog01compat -work work +incdir+D:/shuziluoji/pre/3 -O0
+!i10b 1
+!s100 Pd0U9oDGRMXbLomoXe2V?1
+!s85 0
+!s108 1763275440.437000
+!s107 D:/shuziluoji/pre/3/counter_74LS163.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/shuziluoji/pre/3|D:/shuziluoji/pre/3/counter_74LS163.v|
+!s101 -O0
+vfrequency_divider
+IXDYIF`3e3EjkgW?ZMK7TZ1
+V;;LVc^iN`=0]FhX<>`;d]2
+R1
+w1763218474
+8D:/shuziluoji/pre/3/frequency_divider.v
+FD:/shuziluoji/pre/3/frequency_divider.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 RDD243:=X7ZG?lbeNhjjd0
+!s85 0
+!s108 1763275440.799000
+!s107 D:/shuziluoji/pre/3/frequency_divider.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/shuziluoji/pre/3|D:/shuziluoji/pre/3/frequency_divider.v|
+!s101 -O0
+vseg_7
+I4FmD2mK]0D3bkEXA@P6<K3
+VJTBSDzS6F]1]3AN]^@hIW3
+R1
+w1763213436
+8D:/shuziluoji/pre/3/seg_7.v
+FD:/shuziluoji/pre/3/seg_7.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 T5heQ3J4GjIaCLlTSVlVB0
+!s85 0
+!s108 1763275440.565000
+!s107 D:/shuziluoji/pre/3/seg_7.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/shuziluoji/pre/3|D:/shuziluoji/pre/3/seg_7.v|
+!s101 -O0
+vtb_top_frequency_divider
+!i10b 1
+!s100 oZR@d_EUGAF6KB2EB@K3X0
+I[Zi5af>V2LYIEe4AczmPO0
+Vez_QzGn8nZBgmTIb9KIgR2
+R1
+w1763274520
+8D:/shuziluoji/pre/3/tb_top_frequency_divider.v
+FD:/shuziluoji/pre/3/tb_top_frequency_divider.v
+L0 3
+R2
+r1
+!s85 0
+31
+!s108 1763275441.054000
+!s107 D:/shuziluoji/pre/3/tb_top_frequency_divider.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/shuziluoji/pre/3|D:/shuziluoji/pre/3/tb_top_frequency_divider.v|
+!s101 -O0
+R3
+R4
+vtop
+IfQi<Akei0fcMDVmEG9?D@3
+VR]LCHohA29?S9>@0APkaW1
+R1
+w1763208194
+8D:/shuziluoji/pre/3/top.v
+FD:/shuziluoji/pre/3/top.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 [547B5bgNlO4`WBDlP[kE1
+!s85 0
+!s108 1763275440.695000
+!s107 D:/shuziluoji/pre/3/top.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/shuziluoji/pre/3|D:/shuziluoji/pre/3/top.v|
+!s101 -O0
+vtop_frequency_divider
+IV9o8In]XOdJU99SZ5WMBA3
+V?Q^ef5GbA@4;6cad>I7@R2
+R1
+w1763218470
+8D:/shuziluoji/pre/3/top_frequency_divider.v
+FD:/shuziluoji/pre/3/top_frequency_divider.v
+L0 1
+R2
+r1
+31
+R3
+R4
+!i10b 1
+!s100 ^A]FYhYfkOo6F>U6Z3fhe1
+!s85 0
+!s108 1763275440.943000
+!s107 D:/shuziluoji/pre/3/top_frequency_divider.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/shuziluoji/pre/3|D:/shuziluoji/pre/3/top_frequency_divider.v|
+!s101 -O0

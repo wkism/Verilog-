@@ -1,0 +1,8 @@
+module counter100_pack(clk,clear,en,Q_L,Q_H,rco);
+input clk,clear,en;
+output [3:0] Q_L,Q_H;
+output rco;
+
+counter100 counter100_inst(.clk(clk),.clear(clear),.en(en),.Q_L(Q_L),.Q_H(Q_H),.rco(rco));
+
+endmodule

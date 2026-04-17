@@ -1,0 +1,198 @@
+$date
+	Sun Nov 09 18:38:22 2025
+$end
+$version
+	ModelSim Version 10.1d
+$end
+$timescale
+	1ps
+$end
+$scope module ram_tb $end
+$var reg 4 ! write [3:0] $end
+$var reg 3 " addr [2:0] $end
+$var reg 1 # en $end
+$var wire 1 $ data [3] $end
+$var wire 1 % data [2] $end
+$var wire 1 & data [1] $end
+$var wire 1 ' data [0] $end
+$scope module i1 $end
+$var wire 1 ( write [3] $end
+$var wire 1 ) write [2] $end
+$var wire 1 * write [1] $end
+$var wire 1 + write [0] $end
+$var wire 1 , addr [2] $end
+$var wire 1 - addr [1] $end
+$var wire 1 . addr [0] $end
+$var wire 1 / en $end
+$var reg 4 0 data [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 !
+b0 "
+1#
+bx 0
+x'
+x&
+x%
+x$
+1/
+0.
+0-
+0,
+0+
+0*
+0)
+0(
+$end
+#20000
+b1 "
+b1 !
+1+
+1.
+#30000
+b10 "
+b10 !
+0+
+1*
+0.
+1-
+#40000
+b11 "
+b11 !
+1+
+1.
+#50000
+b100 "
+b100 !
+0+
+0*
+1)
+0.
+0-
+1,
+#60000
+b101 "
+b101 !
+1+
+1.
+#70000
+b110 "
+b110 !
+0+
+1*
+0.
+1-
+#80000
+b111 "
+b111 !
+1+
+1.
+#100000
+0#
+b0 "
+0/
+0.
+0-
+0,
+b0 0
+0'
+0&
+0%
+0$
+#110000
+b1 "
+1.
+b1 0
+1'
+#120000
+b10 "
+0.
+1-
+b10 0
+0'
+1&
+#130000
+b11 "
+1.
+b11 0
+1'
+#140000
+b100 "
+0.
+0-
+1,
+b100 0
+0'
+0&
+1%
+#150000
+b101 "
+1.
+b101 0
+1'
+#160000
+b110 "
+0.
+1-
+b110 0
+0'
+1&
+#170000
+b111 "
+1.
+b111 0
+1'
+#190000
+1#
+b1 "
+b100 !
+1/
+0+
+0*
+0-
+0,
+#220000
+b100 "
+0.
+1,
+#230000
+b101 "
+b101 !
+1+
+1.
+#240000
+b110 "
+b110 !
+0+
+1*
+0.
+1-
+#250000
+b111 "
+b111 !
+1+
+1.
+#260000
+b0 "
+b1000 !
+0+
+0*
+0)
+1(
+0.
+0-
+0,
+#270000
+b1 "
+b1001 !
+1+
+1.
+#290000
+b0 "
+b1111 !
+1*
+1)
+0.

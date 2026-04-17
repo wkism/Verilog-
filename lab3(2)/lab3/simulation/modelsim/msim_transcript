@@ -1,0 +1,46 @@
+# Reading D:/ProgramData/modelsim_ase/tcl/vsim/pref.tcl 
+# do counter_run_msim_rtl_verilog.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying D:\ProgramData\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied D:\ProgramData\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vlog -vlog01compat -work work +incdir+E:/24071009/lab3 {E:/24071009/lab3/counter_74LS163.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module counter_74LS163
+# 
+# Top level modules:
+# 	counter_74LS163
+# 
+# vlog -vlog01compat -work work +incdir+E:/24071009/lab3 {E:/24071009/lab3/tb_top_counter_display.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_top_counter_display
+# 
+# Top level modules:
+# 	tb_top_counter_display
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs="+acc"  tb_top_counter_display
+# vsim -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs=\"+acc\" -t 1ps tb_top_counter_display 
+# Loading work.tb_top_counter_display
+# ** Error: (vsim-3033) E:/24071009/lab3/tb_top_counter_display.v(27): Instantiation of 'top' failed. The design unit was not found.
+# 
+#         Region: /tb_top_counter_display
+#         Searched libraries:
+#             D:/ProgramData/modelsim_ase/altera/verilog/altera
+#             D:/ProgramData/modelsim_ase/altera/verilog/220model
+#             D:/ProgramData/modelsim_ase/altera/verilog/sgate
+#             D:/ProgramData/modelsim_ase/altera/verilog/altera_mf
+#             D:/ProgramData/modelsim_ase/altera/verilog/altera_lnsim
+#             D:/ProgramData/modelsim_ase/altera/verilog/cycloneiii
+#             E:/24071009/lab3/simulation/modelsim/rtl_work
+#             E:/24071009/lab3/simulation/modelsim/rtl_work
+#             E:/24071009/lab3/simulation/modelsim/rtl_work
+# Error loading design
+# Error: Error loading design 
+#        Pausing macro execution 
+# MACRO ./counter_run_msim_rtl_verilog.do PAUSED at line 12

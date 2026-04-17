@@ -1,0 +1,112 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2013 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 64-Bit
+# Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+# Date created = 22:32:52  September 14, 2023
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		StopWatch_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone III"
+set_global_assignment -name DEVICE EP3C55F484C8
+set_global_assignment -name TOP_LEVEL_ENTITY top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "22:32:52  SEPTEMBER 14, 2023"
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name DEVICE_FILTER_PACKAGE FBGA
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 484
+set_global_assignment -name DEVICE_FILTER_SPEED_GRADE 8
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_global_assignment -name SIMULATION_MODE FUNCTIONAL
+set_global_assignment -name VECTOR_OUTPUT_FORMAT VWF
+set_global_assignment -name USE_CONFIGURATION_DEVICE OFF
+set_global_assignment -name CRC_ERROR_OPEN_DRAIN OFF
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE "I:/myProject/FpgaProject/Digital_Clock/StopWatch_1.1/frequency_divider.vwf"
+set_location_assignment PIN_AB19 -to mode_key
+set_location_assignment PIN_AB15 -to split_reset_key
+set_location_assignment PIN_W19 -to start_stop_key
+set_location_assignment PIN_N18 -to reset
+set_location_assignment PIN_AA16 -to recall_key
+set_location_assignment PIN_T1 -to clk50mhz
+set_location_assignment PIN_AA20 -to a
+set_location_assignment PIN_W20 -to b
+set_location_assignment PIN_R21 -to c
+set_location_assignment PIN_P21 -to d
+set_location_assignment PIN_N21 -to e
+set_location_assignment PIN_N20 -to f
+set_location_assignment PIN_M21 -to g
+set_location_assignment PIN_M19 -to h
+set_location_assignment PIN_AB20 -to digital_sel[0]
+set_location_assignment PIN_Y21 -to digital_sel[1]
+set_location_assignment PIN_Y22 -to digital_sel[2]
+set_location_assignment PIN_W22 -to digital_sel[3]
+set_location_assignment PIN_V22 -to digital_sel[4]
+set_location_assignment PIN_U22 -to digital_sel[5]
+set_location_assignment PIN_AA17 -to digital_sel[6]
+set_location_assignment PIN_V16 -to digital_sel[7]
+set_global_assignment -name CYCLONEIII_CONFIGURATION_DEVICE EPCS16
+set_global_assignment -name FORCE_CONFIGURATION_VCCIO ON
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name BDF_FILE top.bdf
+set_global_assignment -name QXP_FILE bus_concat1.qxp
+set_global_assignment -name QXP_FILE frequency_divider.qxp
+set_global_assignment -name QXP_FILE button_Debounce.qxp
+set_global_assignment -name VERILOG_FILE bus_concat1_pack.v
+set_global_assignment -name VERILOG_FILE counter60_pack.v
+set_global_assignment -name VERILOG_FILE counter100_pack.v
+set_global_assignment -name QXP_FILE timer.qxp
+set_global_assignment -name QXP_FILE stopwatch_controller.qxp
+set_global_assignment -name BDF_FILE StopWatch.bdf
+set_global_assignment -name QXP_FILE date.qxp
+set_global_assignment -name VERILOG_FILE button_Debounce_pack.v
+set_global_assignment -name VERILOG_FILE button_input.v
+set_global_assignment -name BDF_FILE main_controller.bdf
+set_global_assignment -name BDF_FILE dynamic_Digital_tube.bdf
+set_global_assignment -name BDF_FILE m_stopwatch.bdf
+set_global_assignment -name VERILOG_FILE bus_selector.v
+set_global_assignment -name VERILOG_FILE BCD_to_7Seg.v
+set_global_assignment -name VERILOG_FILE dp_control.v
+set_global_assignment -name VERILOG_FILE mux8_1.v
+set_global_assignment -name VERILOG_FILE dynamic_scan.v
+set_global_assignment -name VERILOG_FILE state_machine.v
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

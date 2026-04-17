@@ -1,0 +1,20 @@
+
+State Machine - |Block1|elevator_control:inst|lift_state
+Name lift_state.CLOSEDOOR2 lift_state.OPENDOORWAIT lift_state.OPENDOOR2 lift_state.DOWN3 lift_state.DOWN2 lift_state.DOWN1 lift_state.UP3 lift_state.UP2 lift_state.UP1 lift_state.CLOSEDOOR1 lift_state.DOWNSTOP lift_state.UPSTOP lift_state.OPENDOOR1 lift_state.DOWN lift_state.UP lift_state.WAIT lift_state.OPENDOOR 
+lift_state.WAIT 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+lift_state.UP 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 
+lift_state.DOWN 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 
+lift_state.OPENDOOR1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 
+lift_state.UPSTOP 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 
+lift_state.DOWNSTOP 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 
+lift_state.CLOSEDOOR1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0 
+lift_state.UP1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 
+lift_state.UP2 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 
+lift_state.UP3 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 
+lift_state.DOWN1 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 
+lift_state.DOWN2 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 
+lift_state.DOWN3 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0 
+lift_state.OPENDOOR2 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+lift_state.OPENDOORWAIT 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+lift_state.CLOSEDOOR2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+lift_state.OPENDOOR 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 

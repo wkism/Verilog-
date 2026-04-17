@@ -1,0 +1,80 @@
+# Reading D:/ProgramData/modelsim_ase/tcl/vsim/pref.tcl 
+# do elevator_run_msim_rtl_verilog.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying D:\ProgramData\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied D:\ProgramData\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vlog -vlog01compat -work work +incdir+E:/24071009/elevator_final/elevator_new_1 {E:/24071009/elevator_final/elevator_new_1/elevator_control_1015.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module elevator_control_1015
+# 
+# Top level modules:
+# 	elevator_control_1015
+# 
+# vlog -vlog01compat -work work +incdir+E:/24071009/elevator_final/elevator_new_1 {E:/24071009/elevator_final/elevator_new_1/test_elevator_1015.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module test_elevator_1015
+# 
+# Top level modules:
+# 	test_elevator_1015
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs="+acc"  test_elevator_1015
+# vsim -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cycloneiii_ver -L rtl_work -L work -voptargs=\"+acc\" -t 1ps test_elevator_1015 
+# Loading work.test_elevator_1015
+# Loading work.elevator_control_1015
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# ==========================================
+# 开始电梯控制器仿真测试
+# ==========================================
+# 
+# [测试1] 系统复位测试
+# ✗ 复位失败：楼层显示异常
+# 
+# [测试2] 内部呼叫测试
+# 模拟从1楼呼叫到3楼
+# ✗ 电梯未启动上行
+# 
+# [测试3] 外部上行呼叫测试
+# 在2楼按上行按钮
+# 
+# [测试4] 外部下行呼叫测试
+# 在3楼按下行按钮
+# 
+# [测试5] 多请求优先级测试
+# 同时有多个楼层请求
+# 内部请求状态：0000
+# 外部上行请求：000
+# 外部下行请求：000
+# 
+# [测试6] 门开关测试
+# ✓ 电梯门自动关闭
+# 
+# [测试7] 边缘情况测试
+# 测试最高楼层和最低楼层
+# 
+# ==========================================
+# 仿真测试完成
+# 当前楼层：1
+# 上行状态：0
+# 下行状态：0
+# 门状态：0
+# ==========================================
+# ** Note: $finish    : E:/24071009/elevator_final/elevator_new_1/test_elevator_1015.v(223)
+#    Time: 24220 ns  Iteration: 0  Instance: /test_elevator_1015
+# 1
+# Break in Module test_elevator_1015 at E:/24071009/elevator_final/elevator_new_1/test_elevator_1015.v line 223
+# Simulation Breakpoint: 1
+# Break in Module test_elevator_1015 at E:/24071009/elevator_final/elevator_new_1/test_elevator_1015.v line 223
+# MACRO ./elevator_run_msim_rtl_verilog.do PAUSED at line 17

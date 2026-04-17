@@ -1,0 +1,10 @@
+
+State Machine - |digital_clock|main_control:u_main_control|state
+Name state.ALM_RINGING state.STOPWATCH state.ALM_MIN state.ALM_HOUR state.SET_MIN state.SET_HOUR state.TIME_DISP 
+state.TIME_DISP 0 0 0 0 0 0 0 
+state.SET_HOUR 0 0 0 0 0 1 1 
+state.SET_MIN 0 0 0 0 1 0 1 
+state.ALM_HOUR 0 0 0 1 0 0 1 
+state.ALM_MIN 0 0 1 0 0 0 1 
+state.STOPWATCH 0 1 0 0 0 0 1 
+state.ALM_RINGING 1 0 0 0 0 0 1 

@@ -1,0 +1,456 @@
+Simulator report for ram
+Fri Nov 14 15:57:07 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. Coverage Summary
+  6. Complete 1/0-Value Coverage
+  7. Missing 1-Value Coverage
+  8. Missing 0-Value Coverage
+  9. Simulator INI Usage
+ 10. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 2.0 us       ;
+; Simulation Netlist Size     ; 281 nodes    ;
+; Simulation Coverage         ;      78.65 % ;
+; Total Number of Transitions ; 5313         ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; Cyclone III  ;
++-----------------------------+--------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                                                                     ;
++--------------------------------------------------------------------------------------------+-----------------------------------------------------------+---------------+
+; Option                                                                                     ; Setting                                                   ; Default Value ;
++--------------------------------------------------------------------------------------------+-----------------------------------------------------------+---------------+
+; Simulation mode                                                                            ; Functional                                                ; Timing        ;
+; Start time                                                                                 ; 0 ns                                                      ; 0 ns          ;
+; Simulation results format                                                                  ; VWF                                                       ;               ;
+; Vector input source                                                                        ; E:/24071009/lab2(1)/lab2/simulation/modelsim/Waveform.vwf ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On                                                        ; On            ;
+; Check outputs                                                                              ; Off                                                       ; Off           ;
+; Report simulation coverage                                                                 ; On                                                        ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On                                                        ; On            ;
+; Display missing 1-value coverage report                                                    ; On                                                        ; On            ;
+; Display missing 0-value coverage report                                                    ; On                                                        ; On            ;
+; Detect setup and hold time violations                                                      ; Off                                                       ; Off           ;
+; Detect glitches                                                                            ; Off                                                       ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off                                                       ; Off           ;
+; Generate Signal Activity File                                                              ; Off                                                       ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off                                                       ; Off           ;
+; Group bus channels in simulation results                                                   ; Off                                                       ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On                                                        ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE                                                ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off                                                       ; Off           ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; Off                                                       ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto                                                      ; Auto          ;
+; Interconnect Delay Model Type                                                              ; Transport                                                 ; Transport     ;
+; Cell Delay Model Type                                                                      ; Transport                                                 ; Transport     ;
++--------------------------------------------------------------------------------------------+-----------------------------------------------------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II 64-Bit to view the waveform report data.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;      78.65 % ;
+; Total nodes checked                                 ; 281          ;
+; Total output ports checked                          ; 281          ;
+; Total output ports with complete 1/0-value coverage ; 221          ;
+; Total output ports with no 1/0-value coverage       ; 11           ;
+; Total output ports with no 1-value coverage         ; 58           ;
+; Total output ports with no 0-value coverage         ; 13           ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                                                                                                                                            ;
++----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+------------------+
+; Node Name                                                                        ; Output Port Name                                                                 ; Output Port Type ;
++----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+------------------+
+; |Block1|a                                                                        ; |Block1|a                                                                        ; pin_out          ;
+; |Block1|en                                                                       ; |Block1|en                                                                       ; out              ;
+; |Block1|addr[2]                                                                  ; |Block1|addr[2]                                                                  ; out              ;
+; |Block1|addr[1]                                                                  ; |Block1|addr[1]                                                                  ; out              ;
+; |Block1|addr[0]                                                                  ; |Block1|addr[0]                                                                  ; out              ;
+; |Block1|write[3]                                                                 ; |Block1|write[3]                                                                 ; out              ;
+; |Block1|write[2]                                                                 ; |Block1|write[2]                                                                 ; out              ;
+; |Block1|write[1]                                                                 ; |Block1|write[1]                                                                 ; out              ;
+; |Block1|write[0]                                                                 ; |Block1|write[0]                                                                 ; out              ;
+; |Block1|b                                                                        ; |Block1|b                                                                        ; pin_out          ;
+; |Block1|c                                                                        ; |Block1|c                                                                        ; pin_out          ;
+; |Block1|d                                                                        ; |Block1|d                                                                        ; pin_out          ;
+; |Block1|e                                                                        ; |Block1|e                                                                        ; pin_out          ;
+; |Block1|f                                                                        ; |Block1|f                                                                        ; pin_out          ;
+; |Block1|g                                                                        ; |Block1|g                                                                        ; pin_out          ;
+; |Block1|ram:inst|data[1]                                                         ; |Block1|ram:inst|data[1]                                                         ; out              ;
+; |Block1|ram:inst|data[2]                                                         ; |Block1|ram:inst|data[2]                                                         ; out              ;
+; |Block1|ram:inst|data[3]                                                         ; |Block1|ram:inst|data[3]                                                         ; out              ;
+; |Block1|ram:inst|data[0]                                                         ; |Block1|ram:inst|data[0]                                                         ; out              ;
+; |Block1|seg_71:inst1|WideOr0                                                     ; |Block1|seg_71:inst1|WideOr0                                                     ; out0             ;
+; |Block1|seg_71:inst1|WideOr3                                                     ; |Block1|seg_71:inst1|WideOr3                                                     ; out0             ;
+; |Block1|seg_71:inst1|WideOr4                                                     ; |Block1|seg_71:inst1|WideOr4                                                     ; out0             ;
+; |Block1|seg_71:inst1|WideOr5                                                     ; |Block1|seg_71:inst1|WideOr5                                                     ; out0             ;
+; |Block1|seg_71:inst1|WideOr6                                                     ; |Block1|seg_71:inst1|WideOr6                                                     ; out0             ;
+; |Block1|seg_71:inst1|a                                                           ; |Block1|seg_71:inst1|a                                                           ; out              ;
+; |Block1|seg_71:inst1|b                                                           ; |Block1|seg_71:inst1|b                                                           ; out              ;
+; |Block1|seg_71:inst1|c                                                           ; |Block1|seg_71:inst1|c                                                           ; out              ;
+; |Block1|seg_71:inst1|d                                                           ; |Block1|seg_71:inst1|d                                                           ; out              ;
+; |Block1|seg_71:inst1|e                                                           ; |Block1|seg_71:inst1|e                                                           ; out              ;
+; |Block1|seg_71:inst1|f                                                           ; |Block1|seg_71:inst1|f                                                           ; out              ;
+; |Block1|seg_71:inst1|g                                                           ; |Block1|seg_71:inst1|g                                                           ; out              ;
+; |Block1|rtl~0                                                                    ; |Block1|rtl~0                                                                    ; out0             ;
+; |Block1|rtl~1                                                                    ; |Block1|rtl~1                                                                    ; out0             ;
+; |Block1|rtl~2                                                                    ; |Block1|rtl~2                                                                    ; out0             ;
+; |Block1|rtl~3                                                                    ; |Block1|rtl~3                                                                    ; out0             ;
+; |Block1|rtl~4                                                                    ; |Block1|rtl~4                                                                    ; out0             ;
+; |Block1|rtl~5                                                                    ; |Block1|rtl~5                                                                    ; out0             ;
+; |Block1|rtl~6                                                                    ; |Block1|rtl~6                                                                    ; out0             ;
+; |Block1|rtl~7                                                                    ; |Block1|rtl~7                                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~1                                                     ; |Block1|ram:inst|ram_array~1                                                     ; out              ;
+; |Block1|ram:inst|ram_array~2                                                     ; |Block1|ram:inst|ram_array~2                                                     ; out              ;
+; |Block1|ram:inst|ram_array~6                                                     ; |Block1|ram:inst|ram_array~6                                                     ; out              ;
+; |Block1|ram:inst|ram_array~8                                                     ; |Block1|ram:inst|ram_array~8                                                     ; out              ;
+; |Block1|ram:inst|ram_array~9                                                     ; |Block1|ram:inst|ram_array~9                                                     ; out              ;
+; |Block1|ram:inst|ram_array~10                                                    ; |Block1|ram:inst|ram_array~10                                                    ; out              ;
+; |Block1|ram:inst|ram_array~13                                                    ; |Block1|ram:inst|ram_array~13                                                    ; out              ;
+; |Block1|ram:inst|ram_array~14                                                    ; |Block1|ram:inst|ram_array~14                                                    ; out              ;
+; |Block1|ram:inst|ram_array~16                                                    ; |Block1|ram:inst|ram_array~16                                                    ; out              ;
+; |Block1|ram:inst|ram_array~20                                                    ; |Block1|ram:inst|ram_array~20                                                    ; out              ;
+; |Block1|ram:inst|ram_array~21                                                    ; |Block1|ram:inst|ram_array~21                                                    ; out              ;
+; |Block1|ram:inst|ram_array~24                                                    ; |Block1|ram:inst|ram_array~24                                                    ; out              ;
+; |Block1|ram:inst|ram_array~25                                                    ; |Block1|ram:inst|ram_array~25                                                    ; out              ;
+; |Block1|ram:inst|ram_array~26                                                    ; |Block1|ram:inst|ram_array~26                                                    ; out              ;
+; |Block1|ram:inst|ram_array~27                                                    ; |Block1|ram:inst|ram_array~27                                                    ; out              ;
+; |Block1|ram:inst|ram_array~28                                                    ; |Block1|ram:inst|ram_array~28                                                    ; out              ;
+; |Block1|ram:inst|ram_array~29                                                    ; |Block1|ram:inst|ram_array~29                                                    ; out              ;
+; |Block1|ram:inst|ram_array~30                                                    ; |Block1|ram:inst|ram_array~30                                                    ; out              ;
+; |Block1|ram:inst|ram_array~31                                                    ; |Block1|ram:inst|ram_array~31                                                    ; out              ;
+; |Block1|seg_71:inst1|Decoder0~0                                                  ; |Block1|seg_71:inst1|Decoder0~0                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~1                                                  ; |Block1|seg_71:inst1|Decoder0~1                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~3                                                  ; |Block1|seg_71:inst1|Decoder0~3                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~4                                                  ; |Block1|seg_71:inst1|Decoder0~4                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~8                                                  ; |Block1|seg_71:inst1|Decoder0~8                                                  ; out              ;
+; |Block1|ram:inst|ram_array~36                                                    ; |Block1|ram:inst|ram_array~36                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~37                                                    ; |Block1|ram:inst|ram_array~37                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~38                                                    ; |Block1|ram:inst|ram_array~38                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~39                                                    ; |Block1|ram:inst|ram_array~39                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~40                                                    ; |Block1|ram:inst|ram_array~40                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~41                                                    ; |Block1|ram:inst|ram_array~41                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~42                                                    ; |Block1|ram:inst|ram_array~42                                                    ; out0             ;
+; |Block1|ram:inst|ram_array~43                                                    ; |Block1|ram:inst|ram_array~43                                                    ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~1              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~1              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~3              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~3              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~5              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~5              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~6              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~6              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~7              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~7              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~8              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~8              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~10             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~10             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~12             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~12             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~14             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~14             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~15             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~15             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~16             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~16             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~17             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~17             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~18             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~18             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~19             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~19             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~20             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~20             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|result_node[0]~0 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|result_node[0]~0 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~21             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~21             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~23             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~23             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~25             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~25             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~27             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~27             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~28             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~28             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~29             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~29             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~30             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~30             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~32             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~32             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~34             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~34             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~36             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~36             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~37             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~37             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~38             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~38             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~39             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~39             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~40             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~40             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|result_node[0]   ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|result_node[0]   ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~1              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~1              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~3              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~3              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~5              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~5              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~6              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~6              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~7              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~7              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~8              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~8              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~10             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~10             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~12             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~12             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~14             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~14             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~15             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~15             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~16             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~16             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~17             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~17             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~18             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~18             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~19             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~19             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~20             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~20             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|result_node[0]~0 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|result_node[0]~0 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~21             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~21             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~22             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~22             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~23             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~23             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~24             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~24             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~25             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~25             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~26             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~26             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~27             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~27             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~28             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~28             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~29             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~29             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~30             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~30             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~31             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~31             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~32             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~32             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~33             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~33             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~34             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~34             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~35             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~35             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~36             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~36             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~37             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~37             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~38             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~38             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~39             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~39             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~40             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~40             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~41             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~41             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~42             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~42             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|result_node[0]~1 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|result_node[0]~1 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|result_node[0]   ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|result_node[0]   ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~0              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~0              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~1              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~1              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~3              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~3              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~5              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~5              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~6              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~6              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~7              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~7              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~8              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~8              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~9              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~9              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~10             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~10             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~12             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~12             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~14             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~14             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~15             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~15             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~16             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~16             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~17             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~17             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~18             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~18             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~19             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~19             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~20             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~20             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|result_node[0]~0 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|result_node[0]~0 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~21             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~21             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~23             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~23             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~24             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~24             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~25             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~25             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~26             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~26             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~27             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~27             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~28             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~28             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~29             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~29             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~30             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~30             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~32             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~32             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~33             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~33             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~34             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~34             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~35             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~35             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~36             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~36             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~37             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~37             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~38             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~38             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~39             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~39             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~40             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~40             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~41             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~41             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~42             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~42             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|result_node[0]~1 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|result_node[0]~1 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|result_node[0]   ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|result_node[0]   ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~0              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~0              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~1              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~1              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~2              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~2              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~3              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~3              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~4              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~4              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~5              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~5              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~6              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~6              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~7              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~7              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~8              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~8              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~9              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~9              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~10             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~10             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~11             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~11             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~12             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~12             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~13             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~13             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~14             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~14             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~15             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~15             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~16             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~16             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~17             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~17             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~18             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~18             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~19             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~19             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~20             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~20             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|result_node[0]~0 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|result_node[0]~0 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~21             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~21             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~23             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~23             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~25             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~25             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~27             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~27             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~28             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~28             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~29             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~29             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~30             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~30             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~32             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~32             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~34             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~34             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~36             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~36             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~37             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~37             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~38             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~38             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~39             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~39             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~41             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~41             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~42             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~42             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|result_node[0]~1 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|result_node[0]~1 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|result_node[0]   ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|result_node[0]   ; out0             ;
++----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                                                                                                                                               ;
++----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+------------------+
+; Node Name                                                                        ; Output Port Name                                                                 ; Output Port Type ;
++----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+------------------+
+; |Block1|sel                                                                      ; |Block1|sel                                                                      ; pin_out          ;
+; |Block1|seg_71:inst1|WideOr1                                                     ; |Block1|seg_71:inst1|WideOr1                                                     ; out0             ;
+; |Block1|seg_71:inst1|WideOr2                                                     ; |Block1|seg_71:inst1|WideOr2                                                     ; out0             ;
+; |Block1|ram:inst|ram_array~0                                                     ; |Block1|ram:inst|ram_array~0                                                     ; out              ;
+; |Block1|ram:inst|ram_array~3                                                     ; |Block1|ram:inst|ram_array~3                                                     ; out              ;
+; |Block1|ram:inst|ram_array~4                                                     ; |Block1|ram:inst|ram_array~4                                                     ; out              ;
+; |Block1|ram:inst|ram_array~5                                                     ; |Block1|ram:inst|ram_array~5                                                     ; out              ;
+; |Block1|ram:inst|ram_array~7                                                     ; |Block1|ram:inst|ram_array~7                                                     ; out              ;
+; |Block1|ram:inst|ram_array~11                                                    ; |Block1|ram:inst|ram_array~11                                                    ; out              ;
+; |Block1|ram:inst|ram_array~15                                                    ; |Block1|ram:inst|ram_array~15                                                    ; out              ;
+; |Block1|ram:inst|ram_array~17                                                    ; |Block1|ram:inst|ram_array~17                                                    ; out              ;
+; |Block1|ram:inst|ram_array~18                                                    ; |Block1|ram:inst|ram_array~18                                                    ; out              ;
+; |Block1|ram:inst|ram_array~19                                                    ; |Block1|ram:inst|ram_array~19                                                    ; out              ;
+; |Block1|ram:inst|ram_array~22                                                    ; |Block1|ram:inst|ram_array~22                                                    ; out              ;
+; |Block1|ram:inst|ram_array~23                                                    ; |Block1|ram:inst|ram_array~23                                                    ; out              ;
+; |Block1|seg_71:inst1|Decoder0~2                                                  ; |Block1|seg_71:inst1|Decoder0~2                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~5                                                  ; |Block1|seg_71:inst1|Decoder0~5                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~6                                                  ; |Block1|seg_71:inst1|Decoder0~6                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~7                                                  ; |Block1|seg_71:inst1|Decoder0~7                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~9                                                  ; |Block1|seg_71:inst1|Decoder0~9                                                  ; out              ;
+; |Block1|seg_71:inst1|Decoder0~10                                                 ; |Block1|seg_71:inst1|Decoder0~10                                                 ; out              ;
+; |Block1|seg_71:inst1|Decoder0~11                                                 ; |Block1|seg_71:inst1|Decoder0~11                                                 ; out              ;
+; |Block1|seg_71:inst1|Decoder0~12                                                 ; |Block1|seg_71:inst1|Decoder0~12                                                 ; out              ;
+; |Block1|seg_71:inst1|Decoder0~13                                                 ; |Block1|seg_71:inst1|Decoder0~13                                                 ; out              ;
+; |Block1|seg_71:inst1|Decoder0~14                                                 ; |Block1|seg_71:inst1|Decoder0~14                                                 ; out              ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~0              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~0              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~2              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~2              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~4              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~4              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~9              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~9              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~11             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~11             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~13             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~13             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~22             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~22             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~24             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~24             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~26             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~26             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~31             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~31             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~33             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~33             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~35             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~35             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~41             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~41             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~42             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~42             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|result_node[0]~1 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|result_node[0]~1 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~0              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~0              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~2              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~2              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~4              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~4              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~9              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~9              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~11             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~11             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~13             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_2|mux_cqc:auto_generated|_~13             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~2              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~2              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~4              ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~4              ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~11             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~11             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~13             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~13             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~22             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~22             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~31             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_1|mux_cqc:auto_generated|_~31             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~22             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~22             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~24             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~24             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~26             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~26             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~31             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~31             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~33             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~33             ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~35             ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~35             ; out0             ;
++----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                                                                                                                       ;
++----------------------------------------------------------------------+----------------------------------------------------------------------+------------------+
+; Node Name                                                            ; Output Port Name                                                     ; Output Port Type ;
++----------------------------------------------------------------------+----------------------------------------------------------------------+------------------+
+; |Block1|sel                                                          ; |Block1|sel                                                          ; pin_out          ;
+; |Block1|ram:inst|ram_array~0                                         ; |Block1|ram:inst|ram_array~0                                         ; out              ;
+; |Block1|ram:inst|ram_array~3                                         ; |Block1|ram:inst|ram_array~3                                         ; out              ;
+; |Block1|ram:inst|ram_array~12                                        ; |Block1|ram:inst|ram_array~12                                        ; out              ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~24 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~24 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~26 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~26 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~33 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~33 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~35 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_3|mux_cqc:auto_generated|_~35 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~24 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~24 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~26 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~26 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~33 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~33 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~35 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~35 ; out0             ;
+; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~40 ; |Block1|ram:inst|lpm_mux:ram_array_rtl_0|mux_cqc:auto_generated|_~40 ; out0             ;
++----------------------------------------------------------------------+----------------------------------------------------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Simulator
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Fri Nov 14 15:57:06 2025
+Info: Command: quartus_sim --simulation_results_format=VWF ram -c ram
+Info (324025): Using vector source file "E:/24071009/lab2(1)/lab2/simulation/modelsim/Waveform.vwf"
+Info (310003): Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info (310004): Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info (310002): Simulation partitioned into 1 sub-simulations
+Info (328053): Simulation coverage is      78.65 %
+Info (328052): Number of transitions in simulation is 5313
+Info (324045): Vector file ram.sim.vwf is saved in VWF text format. You can compress it into CVWF format in order to reduce file size. For more details please refer to the Quartus II Help.
+Info: Quartus II 64-Bit Simulator was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4452 megabytes
+    Info: Processing ended: Fri Nov 14 15:57:07 2025
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:00
+
+

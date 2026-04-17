@@ -1,0 +1,11 @@
+module dynamic_scan (
+    input wire clk,        // 时钟信号
+    output reg [2:0] sel   // 3位选择信号，数值范围0-7
+);
+
+// 时序逻辑：在时钟上升沿更新sel
+always @(posedge clk) begin
+    sel <= sel + 1'b1;  // 自动从0到7循环
+end
+
+endmodule

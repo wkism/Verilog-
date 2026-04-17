@@ -1,0 +1,110 @@
+`timescale 1ns/1ns
+
+module tb_top_frequency_divider;
+
+// 输入信号
+reg clk_50mhz;
+reg rst;
+reg clr_n;
+reg ld_n;
+reg enp;
+reg ent;
+reg [3:0] data;
+reg en;
+
+// 输出信号
+wire [3:0] count_out;
+wire rco;
+wire a, b, c, d, e, f, g;
+wire sel;
+wire led_10hz, led_100hz, led_1khz;
+
+// 实例化被测模块
+top_frequency_divider uut (.*);  
+
+// 覆盖分频参数用于仿真
+defparam uut.div_1hz.N = 1000;
+defparam uut.div_10hz.N = 100;  
+defparam uut.div_100hz.N = 10;
+defparam uut.div_1khz.N = 5;
+
+// 50MHz时钟
+always #10 clk_50mhz = ~clk_50mhz;
+
+initial begin
+    $dumpfile("simulation_waveform.vcd");
+    $dumpvars(0, tb_top_frequency_divider);
+    
+    // ========== 阶段1: 复位测试 ==========
+    $display("=== 阶段1: 系统复位 ===");
+    initialize_all();
+    #500;  // 0-500ns
+    
+    // ========== 阶段2: 正常计数 ==========
+    $display("=== 阶段2: 正常计数 ===");
+    set_normal_counting(4'b0000);
+    #4500;  // 500-5000ns
+    
+    // ========== 阶段3: 置数测试 ==========
+    $display("=== 阶段3: 同步置数 ===");
+    set_load_data(4'b1010);  // 置数为10
+    #2000;  // 5000-7000ns
+    
+    // ========== 阶段4: 继续计数 ==========
+    $display("=== 阶段4: 置数后计数 ===");
+    set_normal_counting(4'b1010);
+    #5000;  // 7000-12000ns
+    
+    // ========== 阶段5: 清零测试 ==========
+    $display("=== 阶段5: 同步清零 ===");
+    set_clear();
+    #2000;  // 12000-14000ns
+    
+    // ========== 阶段6: 计数禁用 ==========
+    $display("=== 阶段6: 计数禁用 ===");
+    set_count_disable();
+    #2000;  // 14000-16000ns
+    
+    // ========== 阶段7: 重新计数 ==========
+    $display("=== 阶段7: 重新使能 ===");
+    set_normal_counting(4'b0000);
+    #4000;  // 16000-20000ns
+    
+    $display("=== 仿真完成 ===");
+    $finish;
+end
+
+task initialize_all;
+begin
+    clk_50mhz = 0;
+    rst = 0; clr_n = 0; ld_n = 0; enp = 0; ent = 0; en = 0; data = 4'b0000;
+end
+endtask
+
+task set_normal_counting;
+input [3:0] d;
+begin
+    rst = 1; clr_n = 1; ld_n = 1; enp = 1; ent = 1; en = 1; data = d;
+end
+endtask
+
+task set_load_data;
+input [3:0] d;
+begin
+    rst = 1; clr_n = 1; ld_n = 0; enp = 1; ent = 1; en = 1; data = d;
+end
+endtask
+
+task set_clear;
+begin
+    rst = 1; clr_n = 0; ld_n = 1; enp = 1; ent = 1; en = 1; data = 4'b1010;
+end
+endtask
+
+task set_count_disable;
+begin
+    rst = 1; clr_n = 1; ld_n = 1; enp = 0; ent = 0; en = 1; data = 4'b0000;
+end
+endtask
+
+endmodule

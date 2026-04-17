@@ -1,0 +1,113 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'frequency_divider:fd_scan|clk_out'
+Slack : -4.759
+TNS   : -68.560
+
+Type  : Slow 1200mV 85C Model Setup 'sys_clk'
+Slack : -3.873
+TNS   : -184.377
+
+Type  : Slow 1200mV 85C Model Setup 'frequency_divider:fd_1hz|clk_out'
+Slack : -1.541
+TNS   : -9.283
+
+Type  : Slow 1200mV 85C Model Hold 'sys_clk'
+Slack : 0.052
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'frequency_divider:fd_1hz|clk_out'
+Slack : 0.443
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'frequency_divider:fd_scan|clk_out'
+Slack : 0.449
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'sys_clk'
+Slack : -3.000
+TNS   : -86.272
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'frequency_divider:fd_scan|clk_out'
+Slack : -1.487
+TNS   : -35.688
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'frequency_divider:fd_1hz|clk_out'
+Slack : -1.487
+TNS   : -11.896
+
+Type  : Slow 1200mV 0C Model Setup 'frequency_divider:fd_scan|clk_out'
+Slack : -4.404
+TNS   : -62.703
+
+Type  : Slow 1200mV 0C Model Setup 'sys_clk'
+Slack : -3.641
+TNS   : -172.349
+
+Type  : Slow 1200mV 0C Model Setup 'frequency_divider:fd_1hz|clk_out'
+Slack : -1.330
+TNS   : -7.980
+
+Type  : Slow 1200mV 0C Model Hold 'sys_clk'
+Slack : 0.103
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'frequency_divider:fd_1hz|clk_out'
+Slack : 0.395
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'frequency_divider:fd_scan|clk_out'
+Slack : 0.398
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'sys_clk'
+Slack : -3.000
+TNS   : -86.272
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'frequency_divider:fd_scan|clk_out'
+Slack : -1.487
+TNS   : -35.688
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'frequency_divider:fd_1hz|clk_out'
+Slack : -1.487
+TNS   : -11.930
+
+Type  : Fast 1200mV 0C Model Setup 'frequency_divider:fd_scan|clk_out'
+Slack : -1.400
+TNS   : -18.676
+
+Type  : Fast 1200mV 0C Model Setup 'sys_clk'
+Slack : -1.079
+TNS   : -45.384
+
+Type  : Fast 1200mV 0C Model Setup 'frequency_divider:fd_1hz|clk_out'
+Slack : -0.063
+TNS   : -0.378
+
+Type  : Fast 1200mV 0C Model Hold 'sys_clk'
+Slack : -0.158
+TNS   : -0.173
+
+Type  : Fast 1200mV 0C Model Hold 'frequency_divider:fd_1hz|clk_out'
+Slack : 0.183
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'frequency_divider:fd_scan|clk_out'
+Slack : 0.184
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'sys_clk'
+Slack : -3.000
+TNS   : -62.327
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'frequency_divider:fd_scan|clk_out'
+Slack : -1.000
+TNS   : -24.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'frequency_divider:fd_1hz|clk_out'
+Slack : -1.000
+TNS   : -8.000
+
+------------------------------------------------------------

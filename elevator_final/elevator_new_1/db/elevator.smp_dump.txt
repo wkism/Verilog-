@@ -1,0 +1,14 @@
+
+State Machine - |elevator_control_1015|cur_state
+Name cur_state.DOOR_HOLD cur_state.ARRIVE_CURRENT cur_state.ARRIVE_DOWN cur_state.ARRIVE_UP cur_state.DESCEND_3 cur_state.DESCEND_2 cur_state.DESCEND_1 cur_state.ASCEND_3 cur_state.ASCEND_2 cur_state.ASCEND_1 cur_state.STANDBY 
+cur_state.STANDBY 0 0 0 0 0 0 0 0 0 0 0 
+cur_state.ASCEND_1 0 0 0 0 0 0 0 0 0 1 1 
+cur_state.ASCEND_2 0 0 0 0 0 0 0 0 1 0 1 
+cur_state.ASCEND_3 0 0 0 0 0 0 0 1 0 0 1 
+cur_state.DESCEND_1 0 0 0 0 0 0 1 0 0 0 1 
+cur_state.DESCEND_2 0 0 0 0 0 1 0 0 0 0 1 
+cur_state.DESCEND_3 0 0 0 0 1 0 0 0 0 0 1 
+cur_state.ARRIVE_UP 0 0 0 1 0 0 0 0 0 0 1 
+cur_state.ARRIVE_DOWN 0 0 1 0 0 0 0 0 0 0 1 
+cur_state.ARRIVE_CURRENT 0 1 0 0 0 0 0 0 0 0 1 
+cur_state.DOOR_HOLD 1 0 0 0 0 0 0 0 0 0 1 

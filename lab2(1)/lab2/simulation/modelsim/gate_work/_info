@@ -1,0 +1,47 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Lab505\Desktop\e2\lab2(1)\lab2\simulation\modelsim
+vBlock1
+IUjeV_c:gD86>^S1MLE=l41
+Vdf6=SVXjhL>BQL6N_@g_k2
+Z1 dC:\Users\Lab505\Desktop\e2\lab2(1)\lab2\simulation\modelsim
+w1763019242
+8ram_8_1200mv_85c_slow.vo
+Fram_8_1200mv_85c_slow.vo
+L0 31
+Z2 OV;L;10.1d;51
+r1
+31
+Z3 o-vlog01compat -work work -O0
+n@block1
+!i10b 1
+!s100 @I7D=cWgFhNelRd7kGoPi2
+!s85 0
+!s108 1763019328.959000
+!s107 ram_8_1200mv_85c_slow.vo|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+.|ram_8_1200mv_85c_slow.vo|
+!s101 -O0
+!s92 -vlog01compat -work work +incdir+. -O0
+vBlock1_tb
+!i10b 1
+!s100 1V>NDmcQTkh_b?@j8kQFW3
+IO49GcP8V@:EhhEUR?0;oB2
+VEnc69oolLLkP5@HMKKAoo1
+R1
+w1763019321
+8C:/Users/Lab505/Desktop/e2/lab2(1)/lab2/Block1_tb.v
+FC:/Users/Lab505/Desktop/e2/lab2(1)/lab2/Block1_tb.v
+L0 3
+R2
+r1
+!s85 0
+31
+!s108 1763019329.006000
+!s107 C:/Users/Lab505/Desktop/e2/lab2(1)/lab2/Block1_tb.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Lab505/Desktop/e2/lab2(1)/lab2|C:/Users/Lab505/Desktop/e2/lab2(1)/lab2/Block1_tb.v|
+!s101 -O0
+R3
+!s92 -vlog01compat -work work +incdir+C:/Users/Lab505/Desktop/e2/lab2(1)/lab2 -O0
+n@block1_tb

@@ -1,0 +1,409 @@
+Simulator report for lamp
+Sun Nov 30 09:26:34 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. Coverage Summary
+  6. Complete 1/0-Value Coverage
+  7. Missing 1-Value Coverage
+  8. Missing 0-Value Coverage
+  9. Simulator INI Usage
+ 10. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 1.0 us       ;
+; Simulation Netlist Size     ; 153 nodes    ;
+; Simulation Coverage         ;      33.99 % ;
+; Total Number of Transitions ; 1772         ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; Cyclone III  ;
++-----------------------------+--------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                                              ;
++--------------------------------------------------------------------------------------------+------------------------------------+---------------+
+; Option                                                                                     ; Setting                            ; Default Value ;
++--------------------------------------------------------------------------------------------+------------------------------------+---------------+
+; Simulation mode                                                                            ; Functional                         ; Timing        ;
+; Start time                                                                                 ; 0 ns                               ; 0 ns          ;
+; Simulation results format                                                                  ; VWF                                ;               ;
+; Vector input source                                                                        ; E:/24071009/lab4real/Waveform1.vwf ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On                                 ; On            ;
+; Check outputs                                                                              ; Off                                ; Off           ;
+; Report simulation coverage                                                                 ; On                                 ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On                                 ; On            ;
+; Display missing 1-value coverage report                                                    ; On                                 ; On            ;
+; Display missing 0-value coverage report                                                    ; On                                 ; On            ;
+; Detect setup and hold time violations                                                      ; Off                                ; Off           ;
+; Detect glitches                                                                            ; Off                                ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off                                ; Off           ;
+; Generate Signal Activity File                                                              ; Off                                ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off                                ; Off           ;
+; Group bus channels in simulation results                                                   ; Off                                ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On                                 ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE                         ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off                                ; Off           ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; Off                                ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto                               ; Auto          ;
+; Interconnect Delay Model Type                                                              ; Transport                          ; Transport     ;
+; Cell Delay Model Type                                                                      ; Transport                          ; Transport     ;
++--------------------------------------------------------------------------------------------+------------------------------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II 64-Bit to view the waveform report data.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;      33.99 % ;
+; Total nodes checked                                 ; 153          ;
+; Total output ports checked                          ; 153          ;
+; Total output ports with complete 1/0-value coverage ; 52           ;
+; Total output ports with no 1/0-value coverage       ; 92           ;
+; Total output ports with no 1-value coverage         ; 98           ;
+; Total output ports with no 0-value coverage         ; 95           ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++------------------------------------------------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                                                          ;
++-----------------------------------------+-----------------------------------------+------------------+
+; Node Name                               ; Output Port Name                        ; Output Port Type ;
++-----------------------------------------+-----------------------------------------+------------------+
+; |lamp|sys_clk                           ; |lamp|sys_clk                           ; out              ;
+; |lamp|out[2]                            ; |lamp|out[2]                            ; pin_out          ;
+; |lamp|out[3]                            ; |lamp|out[3]                            ; pin_out          ;
+; |lamp|out[4]                            ; |lamp|out[4]                            ; pin_out          ;
+; |lamp|out[5]                            ; |lamp|out[5]                            ; pin_out          ;
+; |lamp|out[6]                            ; |lamp|out[6]                            ; pin_out          ;
+; |lamp|eight_state_machine:esm|state.s1  ; |lamp|eight_state_machine:esm|state.s1  ; regout           ;
+; |lamp|eight_state_machine:esm|state.s2  ; |lamp|eight_state_machine:esm|state.s2  ; regout           ;
+; |lamp|eight_state_machine:esm|state.s3  ; |lamp|eight_state_machine:esm|state.s3  ; regout           ;
+; |lamp|eight_state_machine:esm|state.s4  ; |lamp|eight_state_machine:esm|state.s4  ; regout           ;
+; |lamp|eight_state_machine:esm|state.s5  ; |lamp|eight_state_machine:esm|state.s5  ; regout           ;
+; |lamp|eight_state_machine:esm|state~0   ; |lamp|eight_state_machine:esm|state~0   ; out0             ;
+; |lamp|eight_state_machine:esm|out[6]~1  ; |lamp|eight_state_machine:esm|out[6]~1  ; out0             ;
+; |lamp|eight_state_machine:esm|out[5]~2  ; |lamp|eight_state_machine:esm|out[5]~2  ; out0             ;
+; |lamp|eight_state_machine:esm|out[4]~3  ; |lamp|eight_state_machine:esm|out[4]~3  ; out0             ;
+; |lamp|eight_state_machine:esm|out[3]~4  ; |lamp|eight_state_machine:esm|out[3]~4  ; out0             ;
+; |lamp|eight_state_machine:esm|out[2]~5  ; |lamp|eight_state_machine:esm|out[2]~5  ; out0             ;
+; |lamp|eight_state_machine:esm|state~5   ; |lamp|eight_state_machine:esm|state~5   ; out0             ;
+; |lamp|frequency_divider:fd|cnt~22       ; |lamp|frequency_divider:fd|cnt~22       ; out              ;
+; |lamp|frequency_divider:fd|cnt~23       ; |lamp|frequency_divider:fd|cnt~23       ; out              ;
+; |lamp|frequency_divider:fd|cnt~24       ; |lamp|frequency_divider:fd|cnt~24       ; out              ;
+; |lamp|frequency_divider:fd|clk_out      ; |lamp|frequency_divider:fd|clk_out      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[0]       ; |lamp|frequency_divider:fd|cnt[0]       ; regout           ;
+; |lamp|frequency_divider:fd|cnt[1]       ; |lamp|frequency_divider:fd|cnt[1]       ; regout           ;
+; |lamp|frequency_divider:fd|LessThan0~0  ; |lamp|frequency_divider:fd|LessThan0~0  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~1  ; |lamp|frequency_divider:fd|LessThan0~1  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~2  ; |lamp|frequency_divider:fd|LessThan0~2  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~3  ; |lamp|frequency_divider:fd|LessThan0~3  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~4  ; |lamp|frequency_divider:fd|LessThan0~4  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~5  ; |lamp|frequency_divider:fd|LessThan0~5  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~6  ; |lamp|frequency_divider:fd|LessThan0~6  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~7  ; |lamp|frequency_divider:fd|LessThan0~7  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~8  ; |lamp|frequency_divider:fd|LessThan0~8  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~9  ; |lamp|frequency_divider:fd|LessThan0~9  ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~10 ; |lamp|frequency_divider:fd|LessThan0~10 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~11 ; |lamp|frequency_divider:fd|LessThan0~11 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~12 ; |lamp|frequency_divider:fd|LessThan0~12 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~13 ; |lamp|frequency_divider:fd|LessThan0~13 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~14 ; |lamp|frequency_divider:fd|LessThan0~14 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~15 ; |lamp|frequency_divider:fd|LessThan0~15 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~16 ; |lamp|frequency_divider:fd|LessThan0~16 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~17 ; |lamp|frequency_divider:fd|LessThan0~17 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~18 ; |lamp|frequency_divider:fd|LessThan0~18 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~19 ; |lamp|frequency_divider:fd|LessThan0~19 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~20 ; |lamp|frequency_divider:fd|LessThan0~20 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~21 ; |lamp|frequency_divider:fd|LessThan0~21 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~22 ; |lamp|frequency_divider:fd|LessThan0~22 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~23 ; |lamp|frequency_divider:fd|LessThan0~23 ; out0             ;
+; |lamp|frequency_divider:fd|LessThan0~24 ; |lamp|frequency_divider:fd|LessThan0~24 ; out0             ;
+; |lamp|frequency_divider:fd|Add0~0       ; |lamp|frequency_divider:fd|Add0~0       ; out0             ;
+; |lamp|frequency_divider:fd|Add0~1       ; |lamp|frequency_divider:fd|Add0~1       ; out0             ;
+; |lamp|frequency_divider:fd|Add0~2       ; |lamp|frequency_divider:fd|Add0~2       ; out0             ;
++-----------------------------------------+-----------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++----------------------------------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                                                           ;
++----------------------------------------+----------------------------------------+------------------+
+; Node Name                              ; Output Port Name                       ; Output Port Type ;
++----------------------------------------+----------------------------------------+------------------+
+; |lamp|reset                            ; |lamp|reset                            ; out              ;
+; |lamp|out[0]                           ; |lamp|out[0]                           ; pin_out          ;
+; |lamp|out[1]                           ; |lamp|out[1]                           ; pin_out          ;
+; |lamp|eight_state_machine:esm|state.s7 ; |lamp|eight_state_machine:esm|state.s7 ; regout           ;
+; |lamp|eight_state_machine:esm|state.s0 ; |lamp|eight_state_machine:esm|state.s0 ; regout           ;
+; |lamp|eight_state_machine:esm|state~1  ; |lamp|eight_state_machine:esm|state~1  ; out0             ;
+; |lamp|eight_state_machine:esm|out[7]~0 ; |lamp|eight_state_machine:esm|out[7]~0 ; out0             ;
+; |lamp|eight_state_machine:esm|out[0]~7 ; |lamp|eight_state_machine:esm|out[0]~7 ; out0             ;
+; |lamp|eight_state_machine:esm|state~9  ; |lamp|eight_state_machine:esm|state~9  ; out0             ;
+; |lamp|frequency_divider:fd|cnt~0       ; |lamp|frequency_divider:fd|cnt~0       ; out              ;
+; |lamp|frequency_divider:fd|cnt~1       ; |lamp|frequency_divider:fd|cnt~1       ; out              ;
+; |lamp|frequency_divider:fd|cnt~2       ; |lamp|frequency_divider:fd|cnt~2       ; out              ;
+; |lamp|frequency_divider:fd|cnt~3       ; |lamp|frequency_divider:fd|cnt~3       ; out              ;
+; |lamp|frequency_divider:fd|cnt~4       ; |lamp|frequency_divider:fd|cnt~4       ; out              ;
+; |lamp|frequency_divider:fd|cnt~5       ; |lamp|frequency_divider:fd|cnt~5       ; out              ;
+; |lamp|frequency_divider:fd|cnt~6       ; |lamp|frequency_divider:fd|cnt~6       ; out              ;
+; |lamp|frequency_divider:fd|cnt~7       ; |lamp|frequency_divider:fd|cnt~7       ; out              ;
+; |lamp|frequency_divider:fd|cnt~8       ; |lamp|frequency_divider:fd|cnt~8       ; out              ;
+; |lamp|frequency_divider:fd|cnt~9       ; |lamp|frequency_divider:fd|cnt~9       ; out              ;
+; |lamp|frequency_divider:fd|cnt~10      ; |lamp|frequency_divider:fd|cnt~10      ; out              ;
+; |lamp|frequency_divider:fd|cnt~11      ; |lamp|frequency_divider:fd|cnt~11      ; out              ;
+; |lamp|frequency_divider:fd|cnt~12      ; |lamp|frequency_divider:fd|cnt~12      ; out              ;
+; |lamp|frequency_divider:fd|cnt~13      ; |lamp|frequency_divider:fd|cnt~13      ; out              ;
+; |lamp|frequency_divider:fd|cnt~14      ; |lamp|frequency_divider:fd|cnt~14      ; out              ;
+; |lamp|frequency_divider:fd|cnt~15      ; |lamp|frequency_divider:fd|cnt~15      ; out              ;
+; |lamp|frequency_divider:fd|cnt~16      ; |lamp|frequency_divider:fd|cnt~16      ; out              ;
+; |lamp|frequency_divider:fd|cnt~17      ; |lamp|frequency_divider:fd|cnt~17      ; out              ;
+; |lamp|frequency_divider:fd|cnt~18      ; |lamp|frequency_divider:fd|cnt~18      ; out              ;
+; |lamp|frequency_divider:fd|cnt~19      ; |lamp|frequency_divider:fd|cnt~19      ; out              ;
+; |lamp|frequency_divider:fd|cnt~20      ; |lamp|frequency_divider:fd|cnt~20      ; out              ;
+; |lamp|frequency_divider:fd|cnt~21      ; |lamp|frequency_divider:fd|cnt~21      ; out              ;
+; |lamp|frequency_divider:fd|cnt[2]      ; |lamp|frequency_divider:fd|cnt[2]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[3]      ; |lamp|frequency_divider:fd|cnt[3]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[4]      ; |lamp|frequency_divider:fd|cnt[4]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[5]      ; |lamp|frequency_divider:fd|cnt[5]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[6]      ; |lamp|frequency_divider:fd|cnt[6]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[7]      ; |lamp|frequency_divider:fd|cnt[7]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[8]      ; |lamp|frequency_divider:fd|cnt[8]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[9]      ; |lamp|frequency_divider:fd|cnt[9]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[10]     ; |lamp|frequency_divider:fd|cnt[10]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[11]     ; |lamp|frequency_divider:fd|cnt[11]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[12]     ; |lamp|frequency_divider:fd|cnt[12]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[13]     ; |lamp|frequency_divider:fd|cnt[13]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[14]     ; |lamp|frequency_divider:fd|cnt[14]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[15]     ; |lamp|frequency_divider:fd|cnt[15]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[16]     ; |lamp|frequency_divider:fd|cnt[16]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[17]     ; |lamp|frequency_divider:fd|cnt[17]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[18]     ; |lamp|frequency_divider:fd|cnt[18]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[19]     ; |lamp|frequency_divider:fd|cnt[19]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[20]     ; |lamp|frequency_divider:fd|cnt[20]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[21]     ; |lamp|frequency_divider:fd|cnt[21]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[22]     ; |lamp|frequency_divider:fd|cnt[22]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[23]     ; |lamp|frequency_divider:fd|cnt[23]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[24]     ; |lamp|frequency_divider:fd|cnt[24]     ; regout           ;
+; |lamp|frequency_divider:fd|Add0~3      ; |lamp|frequency_divider:fd|Add0~3      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~4      ; |lamp|frequency_divider:fd|Add0~4      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~5      ; |lamp|frequency_divider:fd|Add0~5      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~6      ; |lamp|frequency_divider:fd|Add0~6      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~7      ; |lamp|frequency_divider:fd|Add0~7      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~8      ; |lamp|frequency_divider:fd|Add0~8      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~9      ; |lamp|frequency_divider:fd|Add0~9      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~10     ; |lamp|frequency_divider:fd|Add0~10     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~11     ; |lamp|frequency_divider:fd|Add0~11     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~12     ; |lamp|frequency_divider:fd|Add0~12     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~13     ; |lamp|frequency_divider:fd|Add0~13     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~14     ; |lamp|frequency_divider:fd|Add0~14     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~15     ; |lamp|frequency_divider:fd|Add0~15     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~16     ; |lamp|frequency_divider:fd|Add0~16     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~17     ; |lamp|frequency_divider:fd|Add0~17     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~18     ; |lamp|frequency_divider:fd|Add0~18     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~19     ; |lamp|frequency_divider:fd|Add0~19     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~20     ; |lamp|frequency_divider:fd|Add0~20     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~21     ; |lamp|frequency_divider:fd|Add0~21     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~22     ; |lamp|frequency_divider:fd|Add0~22     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~23     ; |lamp|frequency_divider:fd|Add0~23     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~24     ; |lamp|frequency_divider:fd|Add0~24     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~25     ; |lamp|frequency_divider:fd|Add0~25     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~26     ; |lamp|frequency_divider:fd|Add0~26     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~27     ; |lamp|frequency_divider:fd|Add0~27     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~28     ; |lamp|frequency_divider:fd|Add0~28     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~29     ; |lamp|frequency_divider:fd|Add0~29     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~30     ; |lamp|frequency_divider:fd|Add0~30     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~31     ; |lamp|frequency_divider:fd|Add0~31     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~32     ; |lamp|frequency_divider:fd|Add0~32     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~33     ; |lamp|frequency_divider:fd|Add0~33     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~34     ; |lamp|frequency_divider:fd|Add0~34     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~35     ; |lamp|frequency_divider:fd|Add0~35     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~36     ; |lamp|frequency_divider:fd|Add0~36     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~37     ; |lamp|frequency_divider:fd|Add0~37     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~38     ; |lamp|frequency_divider:fd|Add0~38     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~39     ; |lamp|frequency_divider:fd|Add0~39     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~40     ; |lamp|frequency_divider:fd|Add0~40     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~41     ; |lamp|frequency_divider:fd|Add0~41     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~42     ; |lamp|frequency_divider:fd|Add0~42     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~43     ; |lamp|frequency_divider:fd|Add0~43     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~44     ; |lamp|frequency_divider:fd|Add0~44     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~45     ; |lamp|frequency_divider:fd|Add0~45     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~46     ; |lamp|frequency_divider:fd|Add0~46     ; out0             ;
++----------------------------------------+----------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++----------------------------------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                                                           ;
++----------------------------------------+----------------------------------------+------------------+
+; Node Name                              ; Output Port Name                       ; Output Port Type ;
++----------------------------------------+----------------------------------------+------------------+
+; |lamp|out[0]                           ; |lamp|out[0]                           ; pin_out          ;
+; |lamp|out[7]                           ; |lamp|out[7]                           ; pin_out          ;
+; |lamp|eight_state_machine:esm|state.s7 ; |lamp|eight_state_machine:esm|state.s7 ; regout           ;
+; |lamp|eight_state_machine:esm|state.s6 ; |lamp|eight_state_machine:esm|state.s6 ; regout           ;
+; |lamp|eight_state_machine:esm|out[1]~6 ; |lamp|eight_state_machine:esm|out[1]~6 ; out0             ;
+; |lamp|eight_state_machine:esm|out[0]~7 ; |lamp|eight_state_machine:esm|out[0]~7 ; out0             ;
+; |lamp|frequency_divider:fd|cnt~0       ; |lamp|frequency_divider:fd|cnt~0       ; out              ;
+; |lamp|frequency_divider:fd|cnt~1       ; |lamp|frequency_divider:fd|cnt~1       ; out              ;
+; |lamp|frequency_divider:fd|cnt~2       ; |lamp|frequency_divider:fd|cnt~2       ; out              ;
+; |lamp|frequency_divider:fd|cnt~3       ; |lamp|frequency_divider:fd|cnt~3       ; out              ;
+; |lamp|frequency_divider:fd|cnt~4       ; |lamp|frequency_divider:fd|cnt~4       ; out              ;
+; |lamp|frequency_divider:fd|cnt~5       ; |lamp|frequency_divider:fd|cnt~5       ; out              ;
+; |lamp|frequency_divider:fd|cnt~6       ; |lamp|frequency_divider:fd|cnt~6       ; out              ;
+; |lamp|frequency_divider:fd|cnt~7       ; |lamp|frequency_divider:fd|cnt~7       ; out              ;
+; |lamp|frequency_divider:fd|cnt~8       ; |lamp|frequency_divider:fd|cnt~8       ; out              ;
+; |lamp|frequency_divider:fd|cnt~9       ; |lamp|frequency_divider:fd|cnt~9       ; out              ;
+; |lamp|frequency_divider:fd|cnt~10      ; |lamp|frequency_divider:fd|cnt~10      ; out              ;
+; |lamp|frequency_divider:fd|cnt~11      ; |lamp|frequency_divider:fd|cnt~11      ; out              ;
+; |lamp|frequency_divider:fd|cnt~12      ; |lamp|frequency_divider:fd|cnt~12      ; out              ;
+; |lamp|frequency_divider:fd|cnt~13      ; |lamp|frequency_divider:fd|cnt~13      ; out              ;
+; |lamp|frequency_divider:fd|cnt~14      ; |lamp|frequency_divider:fd|cnt~14      ; out              ;
+; |lamp|frequency_divider:fd|cnt~15      ; |lamp|frequency_divider:fd|cnt~15      ; out              ;
+; |lamp|frequency_divider:fd|cnt~16      ; |lamp|frequency_divider:fd|cnt~16      ; out              ;
+; |lamp|frequency_divider:fd|cnt~17      ; |lamp|frequency_divider:fd|cnt~17      ; out              ;
+; |lamp|frequency_divider:fd|cnt~18      ; |lamp|frequency_divider:fd|cnt~18      ; out              ;
+; |lamp|frequency_divider:fd|cnt~19      ; |lamp|frequency_divider:fd|cnt~19      ; out              ;
+; |lamp|frequency_divider:fd|cnt~20      ; |lamp|frequency_divider:fd|cnt~20      ; out              ;
+; |lamp|frequency_divider:fd|cnt~21      ; |lamp|frequency_divider:fd|cnt~21      ; out              ;
+; |lamp|frequency_divider:fd|cnt[2]      ; |lamp|frequency_divider:fd|cnt[2]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[3]      ; |lamp|frequency_divider:fd|cnt[3]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[4]      ; |lamp|frequency_divider:fd|cnt[4]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[5]      ; |lamp|frequency_divider:fd|cnt[5]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[6]      ; |lamp|frequency_divider:fd|cnt[6]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[7]      ; |lamp|frequency_divider:fd|cnt[7]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[8]      ; |lamp|frequency_divider:fd|cnt[8]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[9]      ; |lamp|frequency_divider:fd|cnt[9]      ; regout           ;
+; |lamp|frequency_divider:fd|cnt[10]     ; |lamp|frequency_divider:fd|cnt[10]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[11]     ; |lamp|frequency_divider:fd|cnt[11]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[12]     ; |lamp|frequency_divider:fd|cnt[12]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[13]     ; |lamp|frequency_divider:fd|cnt[13]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[14]     ; |lamp|frequency_divider:fd|cnt[14]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[15]     ; |lamp|frequency_divider:fd|cnt[15]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[16]     ; |lamp|frequency_divider:fd|cnt[16]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[17]     ; |lamp|frequency_divider:fd|cnt[17]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[18]     ; |lamp|frequency_divider:fd|cnt[18]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[19]     ; |lamp|frequency_divider:fd|cnt[19]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[20]     ; |lamp|frequency_divider:fd|cnt[20]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[21]     ; |lamp|frequency_divider:fd|cnt[21]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[22]     ; |lamp|frequency_divider:fd|cnt[22]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[23]     ; |lamp|frequency_divider:fd|cnt[23]     ; regout           ;
+; |lamp|frequency_divider:fd|cnt[24]     ; |lamp|frequency_divider:fd|cnt[24]     ; regout           ;
+; |lamp|frequency_divider:fd|Add0~3      ; |lamp|frequency_divider:fd|Add0~3      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~4      ; |lamp|frequency_divider:fd|Add0~4      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~5      ; |lamp|frequency_divider:fd|Add0~5      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~6      ; |lamp|frequency_divider:fd|Add0~6      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~7      ; |lamp|frequency_divider:fd|Add0~7      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~8      ; |lamp|frequency_divider:fd|Add0~8      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~9      ; |lamp|frequency_divider:fd|Add0~9      ; out0             ;
+; |lamp|frequency_divider:fd|Add0~10     ; |lamp|frequency_divider:fd|Add0~10     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~11     ; |lamp|frequency_divider:fd|Add0~11     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~12     ; |lamp|frequency_divider:fd|Add0~12     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~13     ; |lamp|frequency_divider:fd|Add0~13     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~14     ; |lamp|frequency_divider:fd|Add0~14     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~15     ; |lamp|frequency_divider:fd|Add0~15     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~16     ; |lamp|frequency_divider:fd|Add0~16     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~17     ; |lamp|frequency_divider:fd|Add0~17     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~18     ; |lamp|frequency_divider:fd|Add0~18     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~19     ; |lamp|frequency_divider:fd|Add0~19     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~20     ; |lamp|frequency_divider:fd|Add0~20     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~21     ; |lamp|frequency_divider:fd|Add0~21     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~22     ; |lamp|frequency_divider:fd|Add0~22     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~23     ; |lamp|frequency_divider:fd|Add0~23     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~24     ; |lamp|frequency_divider:fd|Add0~24     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~25     ; |lamp|frequency_divider:fd|Add0~25     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~26     ; |lamp|frequency_divider:fd|Add0~26     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~27     ; |lamp|frequency_divider:fd|Add0~27     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~28     ; |lamp|frequency_divider:fd|Add0~28     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~29     ; |lamp|frequency_divider:fd|Add0~29     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~30     ; |lamp|frequency_divider:fd|Add0~30     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~31     ; |lamp|frequency_divider:fd|Add0~31     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~32     ; |lamp|frequency_divider:fd|Add0~32     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~33     ; |lamp|frequency_divider:fd|Add0~33     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~34     ; |lamp|frequency_divider:fd|Add0~34     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~35     ; |lamp|frequency_divider:fd|Add0~35     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~36     ; |lamp|frequency_divider:fd|Add0~36     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~37     ; |lamp|frequency_divider:fd|Add0~37     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~38     ; |lamp|frequency_divider:fd|Add0~38     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~39     ; |lamp|frequency_divider:fd|Add0~39     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~40     ; |lamp|frequency_divider:fd|Add0~40     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~41     ; |lamp|frequency_divider:fd|Add0~41     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~42     ; |lamp|frequency_divider:fd|Add0~42     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~43     ; |lamp|frequency_divider:fd|Add0~43     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~44     ; |lamp|frequency_divider:fd|Add0~44     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~45     ; |lamp|frequency_divider:fd|Add0~45     ; out0             ;
+; |lamp|frequency_divider:fd|Add0~46     ; |lamp|frequency_divider:fd|Add0~46     ; out0             ;
++----------------------------------------+----------------------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Simulator
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sun Nov 30 09:26:34 2025
+Info: Command: quartus_sim --simulation_results_format=VWF lamp -c lamp
+Info (324025): Using vector source file "E:/24071009/lab4real/Waveform1.vwf"
+Info (310003): Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info (310004): Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info (310002): Simulation partitioned into 1 sub-simulations
+Info (328053): Simulation coverage is      33.99 %
+Info (328052): Number of transitions in simulation is 1772
+Info (324045): Vector file lamp.sim.vwf is saved in VWF text format. You can compress it into CVWF format in order to reduce file size. For more details please refer to the Quartus II Help.
+Info: Quartus II 64-Bit Simulator was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4452 megabytes
+    Info: Processing ended: Sun Nov 30 09:26:34 2025
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

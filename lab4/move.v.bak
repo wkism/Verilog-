@@ -1,0 +1,57 @@
+module move(
+    input sys_clk,           // 系统时钟 (50MHz)
+    input en,                // 使能信号
+    input [3:0] data1,       // 数据输入1
+    input [3:0] data2,       // 数据输入2
+    input [2:0] sel,         // 选择信号
+    output ds1, ds2, ds3, ds4, ds5, ds6, ds7, ds8,  // 数码管位选
+    output a, b, c, d, e, f, g                       // 数码管段选
+);
+
+// 内部信号定义
+wire clk_1k;                // 1kHz时钟
+wire [2:0] scan_sel;        // 动态扫描选择信号
+wire [3:0] selected_data;   // 选择后的数据
+
+// 1kHz分频器实例 - 用于动态扫描
+frequency_divider freq_div_1k(
+    .sys_clk(sys_clk),
+    .clk_out(clk_1k)
+);
+
+// 数据选择器实例
+choose8_l data_selector(
+    .en(en),
+    .data1(data1),
+    .data2(data2),
+    .sel(sel),
+    .data(selected_data)
+);
+
+// 动态扫描控制器实例
+dynamic_scan scanner(
+    .clk(clk_1k),
+    .sel(scan_sel),
+    .ds1(ds1),
+    .ds2(ds2),
+    .ds3(ds3),
+    .ds4(ds4),
+    .ds5(ds5),
+    .ds6(ds6),
+    .ds7(ds7),
+    .ds8(ds8)
+);
+
+// 七段数码管译码器实例
+seg_7 segment_decoder(
+    .data(selected_data),
+    .a(a),
+    .b(b),
+    .c(c),
+    .d(d),
+    .e(e),
+    .f(f),
+    .g(g)
+);
+
+endmodule
