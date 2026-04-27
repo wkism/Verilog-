@@ -1,0 +1,185 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : -28.326
+TNS   : -389.125
+
+Type  : Slow 1200mV 85C Model Setup 'clk'
+Slack : -4.444
+TNS   : -434.791
+
+Type  : Slow 1200mV 85C Model Setup 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : -3.107
+TNS   : -86.760
+
+Type  : Slow 1200mV 85C Model Setup 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : -2.050
+TNS   : -32.903
+
+Type  : Slow 1200mV 85C Model Setup 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : -1.315
+TNS   : -9.735
+
+Type  : Slow 1200mV 85C Model Hold 'clk'
+Slack : -0.045
+TNS   : -0.050
+
+Type  : Slow 1200mV 85C Model Hold 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : 0.442
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : 0.450
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : 0.450
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : 0.451
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk'
+Slack : -3.000
+TNS   : -245.381
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : -1.487
+TNS   : -47.584
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : -1.487
+TNS   : -37.175
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : -1.487
+TNS   : -28.253
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : -1.487
+TNS   : -16.357
+
+Type  : Slow 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : -26.429
+TNS   : -363.913
+
+Type  : Slow 1200mV 0C Model Setup 'clk'
+Slack : -4.216
+TNS   : -392.697
+
+Type  : Slow 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : -2.797
+TNS   : -77.872
+
+Type  : Slow 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : -1.880
+TNS   : -28.750
+
+Type  : Slow 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : -1.071
+TNS   : -7.832
+
+Type  : Slow 1200mV 0C Model Hold 'clk'
+Slack : -0.026
+TNS   : -0.026
+
+Type  : Slow 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : 0.395
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : 0.399
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : 0.399
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : 0.399
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk'
+Slack : -3.000
+TNS   : -245.381
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : -1.487
+TNS   : -47.584
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : -1.487
+TNS   : -37.175
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : -1.487
+TNS   : -28.253
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : -1.487
+TNS   : -16.357
+
+Type  : Fast 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : -11.440
+TNS   : -155.488
+
+Type  : Fast 1200mV 0C Model Setup 'clk'
+Slack : -1.388
+TNS   : -98.561
+
+Type  : Fast 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : -0.833
+TNS   : -19.690
+
+Type  : Fast 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : -0.326
+TNS   : -4.285
+
+Type  : Fast 1200mV 0C Model Setup 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : -0.010
+TNS   : -0.010
+
+Type  : Fast 1200mV 0C Model Hold 'clk'
+Slack : -0.261
+TNS   : -0.753
+
+Type  : Fast 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : 0.184
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : 0.185
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : 0.185
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : 0.185
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk'
+Slack : -3.000
+TNS   : -175.704
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_10khz'
+Slack : -1.000
+TNS   : -32.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_100hz'
+Slack : -1.000
+TNS   : -25.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_1hz'
+Slack : -1.000
+TNS   : -19.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk_divider_clock:u_clk_divider|clk_1khz'
+Slack : -1.000
+TNS   : -11.000
+
+------------------------------------------------------------
